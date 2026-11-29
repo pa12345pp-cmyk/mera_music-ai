@@ -289,6 +289,7 @@ footer {
             <select id="genre">
               <option value="bhajan">भक्ति गीत / भजन</option>
               <option value="hanuman">हनुमान जी का भजन</option>
+              <option value="hindi_folk">हिंदी लोकगीत</option>
               <option value="haryanvi_ragini">हरियाणवी लोक रागिनी</option>
               <option value="romantic_ragini">रोमांटिक रागिनी</option>
               <option value="motivation">प्रेरणादायक गीत</option>
@@ -628,6 +629,10 @@ function makeDraft(topic, genre, mood, language) {
         ? "ओ साथी, साथ निभाना,\nप्यार की धुन फिर से सुनाना।"
         : "सुन लो भाई, सुन लो बहना,\nअपनी बोली, अपना गहना।";
     }
+  } else if (genre === "hindi_folk") {
+    opening = "ढोलक की थाप सुनो, बाँसुरी की तान,\nमिलकर गाएँ आज खुशी का गान।";
+    verse = "पीपल की छाँव में मेला सजे,\nचूड़ी की खनक से आँगन बजे।\nमाटी की खुशबू मन को भाए,\nहर चेहरा हँसता गीत सुनाए।";
+    chorus = "छम-छम बरसे सावन की फुहार,\nनाच उठी गलियाँ, झूमे संसार।\nढोलक बजे रे धिनक-धिन धा,\nमनवा बोले आज आ जा रे आ।";
   } else if (isHanuman) {
     opening = "जय हनुमान, जय बजरंगबली,\nआपकी कृपा से राहें खिलीं।";
     verse = "संकट में आप सहारा बनें,\nमन में विश्वास के दीप जलें।\nसेवा और साहस का मार्ग दिखाएँ,\nआपके चरणों में शीश झुकाएँ।";
@@ -677,6 +682,59 @@ function makeDraft(topic, genre, mood, language) {
   const heading = language === "Hinglish"
     ? "Mera Music AI — Song Draft"
     : "मेरा म्यूज़िक AI — गीत का मसौदा";
+
+  // Hindi Lokgeet gets a full staged folk-song structure.
+  if (genre === "hindi_folk") {
+    const longHindiFolk = [
+      "[Intro - बाँसुरी और ढोलक]",
+      "अरे ओ रामा, हो रामा, सावन आया सुहाना,",
+      "ढोलक की थाप पे गूँजे, अपना देश पुराना।",
+      "",
+      "[Mukhda / Chorus]",
+      "छम-छम बरसे रे सावन की फुहार,",
+      "नाच उठी गलियाँ, झूमे संसार।",
+      "ढोलक बजे रे धिनक-धिन धा,",
+      "मनवा बोले आज आ जा रे आ।",
+      "",
+      "[Antara 1]",
+      "पीपल की छाँव में मेला लगा,",
+      "रंग-बिरंगा हर चेहरा खिला।",
+      "चूड़ी खनके, पायल बाजे,",
+      "देखो मन का मोर भी नाचे।",
+      "",
+      "[Chorus - Repeat]",
+      "छम-छम बरसे रे सावन की फुहार,",
+      "नाच उठी गलियाँ, झूमे संसार।",
+      "",
+      "[Antara 2]",
+      "माटी की खुशबू मन को भाए,",
+      "बाँसुरी मीठी तान सुनाए।",
+      "माँ के हाथों की रोटी प्यारी,",
+      "अपनी धरती सबसे न्यारी।",
+      "भाईचारा दिल में बसाओ,",
+      "हँसते-हँसते दिन बिताओ।",
+      "",
+      "[Call and Response]",
+      "गायक: कौन लाया खुशियों की बहार?",
+      "समूह: सावन लाया खुशियों की बहार!",
+      "गायक: कौन बजाए ढोलक आज?",
+      "समूह: सारा गाँव करे आवाज़!",
+      "",
+      "[Final Chorus - Repeat]",
+      "छम-छम बरसे रे सावन की फुहार,",
+      "नाच उठी गलियाँ, झूमे संसार।",
+      "धिनक-धिन ढोलक, छन-छन ताल,",
+      "खुशियों से भर दे सबका हाल।",
+      "",
+      "[Outro]",
+      "अरे ओ रामा, हो रामा, हँसता रहे अपना गाँव,",
+      "गाता रहे अपना गाँव, बसता रहे अपनापन।"
+    ].join("\\n");
+    return heading + "\\nविषय: " + title +
+      "\\nआवाज़ की पसंद: " + voiceNames[document.getElementById("voice").value] +
+      "\\n\\n" + longHindiFolk +
+      "\\n\\nनोट: यह मौलिक हिंदी लोकगीत मसौदा है। जरूरत के अनुसार इसे संपादित कर सकते हैं।";
+  }
 
   // Ragini needs a longer, staged folk-song structure rather than the short demo verse.
   if (genre === "haryanvi_ragini" || genre === "romantic_ragini") {
@@ -937,6 +995,7 @@ document.getElementById("generateAudioBtn").addEventListener("click", async () =
     const styleText = {
       bhajan:"devotional Indian bhajan",
       hanuman:"powerful Hanuman devotional bhajan",
+      hindi_folk:"traditional Hindi folk lokgeet, catchy communal chorus, dholak, harmonium, bansuri, manjira and khartal, joyful village celebration",
       haryanvi_ragini:"original traditional Haryanvi folk Ragini, lively North Indian folk stage energy, expressive regional vocal phrasing, conversational call-and-response refrain, dholak-led folk rhythm, harmonium melody and sarangi or been-like melodic fills",
       romantic_ragini:"original romantic Haryanvi Ragini, expressive melodic folk lead vocal, playful call-and-response refrain, lilting dholak rhythm, harmonium melody and sarangi or been-like melodic fills",
       motivation:"uplifting motivational song",
