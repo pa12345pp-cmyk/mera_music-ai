@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#100d22">
-<meta name="description" content="Mera Music AI - अपने विचारों से हिंदी भजन, भक्ति गीत और नए गीतों के बोल तैयार करें।">
+<meta name="description" content="Mera Music AI - हिंदी गीत, संगीत और AI वीडियो स्टूडियो।">
 <title>Mera Music AI | आपका अपना संगीत स्टूडियो</title>
 
 <style>
@@ -196,6 +196,36 @@ input::placeholder, textarea::placeholder { color: #9389ac; }
   border-radius: 14px;
 }
 .audio-item h3 { margin: 0 0 8px; font-size: 16px; }
+.video-studio-panel {
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: 18px;
+  padding: 20px;
+}
+.video-studio-frame {
+  width: 100%;
+  height: 900px;
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  background: #100d22;
+}
+.video-studio-actions {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin: 14px 0;
+}
+.video-studio-note {
+  padding: 12px 14px;
+  border-left: 3px solid var(--gold);
+  border-radius: 8px;
+  background: rgba(255,203,112,.08);
+  color: var(--muted);
+  font-size: 14px;
+}
+@media (max-width: 700px) {
+  .video-studio-frame { height: 920px; }
+}
 audio { width: 100%; max-width: 100%; margin-top: 5px; }
 .status {
   color: var(--green);
@@ -229,6 +259,7 @@ footer {
     <div class="logo">🎵 Mera <span>Music AI</span></div>
     <nav aria-label="मुख्य नेविगेशन">
       <a href="#studio">गीत स्टूडियो</a>
+      <a href="#video-studio">AI वीडियो</a>
       <a href="#music">मेरे गाने</a>
     </nav>
   </div>
@@ -541,6 +572,32 @@ footer {
       </audio>
     </div>
     <p class="notice">यदि कोई गाना नहीं चलता, तो जाँचें कि उसकी फ़ाइल GitHub में इसी नाम से मौजूद है।</p>
+  </section>
+
+  <section class="wrap section" id="video-studio">
+    <div class="section-head">
+      <span class="small-title">🎬 AI ACTION VIDEO STUDIO</span>
+      <h2>🎥 अपने गाने से AI वीडियो बनाएँ</h2>
+      <p class="sub">अपना MP3/WAV गाना दें और दृश्य का निर्देश लिखें। AI आपके ऑडियो के आधार पर चलती हुई वीडियो क्लिप बनाएगा।</p>
+    </div>
+    <div class="video-studio-panel">
+      <h3>मुफ्त सार्वजनिक LTX 2.3 Studio</h3>
+      <p class="video-studio-note">यह Hugging Face पर चलने वाला सार्वजनिक Community Studio है, Mera Music AI का अपना सर्वर नहीं। यह साझा मुफ्त GPU पर निर्भर है; कतार, दैनिक सीमा या सेवा बंद होने के कारण कभी-कभी वीडियो नहीं बन पाएगा। आपकी अपलोड की गई ऑडियो फ़ाइल बाहरी सेवा को भेजी जाएगी—निजी या संवेदनशील ऑडियो यहाँ अपलोड न करें।</p>
+      <div class="video-studio-actions">
+        <a class="btn btn-main" href="https://huggingface.co/spaces/techfreakworm/LTX2.3-Studio" target="_blank" rel="noopener noreferrer">↗ पूरा AI Video Studio खोलें</a>
+      </div>
+      <p class="notice">Studio के Audio → Video मोड में अपना गाना अपलोड करें और दृश्य का Prompt लिखें। उदाहरण: “A romantic Indian couple walking together in monsoon rain, smiling naturally, cinematic village street, gentle camera movement, maintain the same two characters throughout.”</p>
+      <iframe
+        class="video-studio-frame"
+        src="https://techfreakworm-ltx2-3-studio.hf.space/"
+        title="Mera Music AI - embedded LTX 2.3 Audio to Video Studio"
+        loading="lazy"
+        referrerpolicy="strict-origin-when-cross-origin"
+        allow="autoplay; clipboard-write; fullscreen"
+        allowfullscreen>
+      </iframe>
+      <p class="notice">अगर वीडियो Studio इस पेज के अंदर न खुले, तो ऊपर “पूरा AI Video Studio खोलें” दबाएँ। वीडियो बनने और MP4 डाउनलोड करने की सुविधा बाहरी Studio नियंत्रित करता है।</p>
+    </div>
   </section>
 </main>
 
