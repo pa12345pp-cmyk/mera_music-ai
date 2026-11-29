@@ -354,6 +354,12 @@ footer {
           <option value="600">10 मिनट — GPU क्षमता पर निर्भर</option>
         </select>
         <p class="notice">लंबा गाना बनाने में ज्यादा समय लग सकता है। उपलब्ध अधिकतम अवधि Colab GPU और ACE-Step configuration पर निर्भर करेगी।</p>
+        <label for="audioFormat">🎧 Audio Quality Format</label>
+        <select id="audioFormat">
+          <option value="wav" selected>WAV — बेहतर editing / lossless file</option>
+          <option value="mp3">MP3 — छोटी फ़ाइल, आसानी से शेयर करें</option>
+        </select>
+        <p class="notice">WAV मूल ऑडियो को बिना MP3 compression के सेव करता है; इससे मॉडल की गायकी अपने-आप बेहतर नहीं होती, लेकिन आगे mixing/mastering के लिए साफ़ source मिलता है।</p>
 
         <div class="actions">
           <button class="btn btn-main" type="submit">✨ गीत के बोल तैयार करें</button>
@@ -859,6 +865,14 @@ document.getElementById("generateAudioBtn").addEventListener("click", async () =
       festive:"festive"
     }[mood];
     const languageText = language === "Haryanvi" ? "Haryanvi dialect" : language;
+    const vocalLanguage = {
+      Hindi:"hi",
+      Haryanvi:"hi",
+      Kannada:"kn",
+      Punjabi:"pa",
+      Hinglish:"hi",
+      English:"en"
+    }[language] || "hi";
     const raginiVocalText = {
       open_male:"powerful open-throated regional male folk lead vocal",
       romantic_folk:"warm expressive romantic folk singing with melodic ornamentation",
@@ -872,8 +886,9 @@ document.getElementById("generateAudioBtn").addEventListener("click", async () =
     }[document.getElementById("raginiArrangement").value];
     const isRagini = genre === "haryanvi_ragini" || genre === "romantic_ragini";
     const raginiDirection = isRagini ? ", " + raginiVocalText + ", " + raginiArrangementText + ", folk melodic turns and call-and-response refrain" : "";
-    const prompt = styleText + ", " + moodText + ", " + voiceText + raginiDirection + ", language: " + languageText + ", original melody and original lyrics only, no imitation of any named singer or existing recording, polished studio recording, clear pronunciation";
+    const prompt = styleText + ", " + moodText + ", " + voiceText + raginiDirection + ", language: " + languageText + ", natural expressive lead vocal, stable pitch, accurate regional pronunciation, clearly articulated lyrics, balanced vocal over accompaniment, warm full-range folk arrangement, controlled low end, clean studio mix, original melody and original lyrics only, no imitation of any named singer or existing recording";
     const selectedDuration = Number(document.getElementById("audioDuration").value);
+    const selectedAudioFormat = document.getElementById("audioFormat").value;
     if (!Number.isFinite(selectedDuration) || selectedDuration < 10 || selectedDuration > 600) {
       throw new Error("गाने की अवधि 10 से 600 सेकंड के बीच चुनिए।");
     }
@@ -882,7 +897,7 @@ document.getElementById("generateAudioBtn").addEventListener("click", async () =
     aceStatus.textContent = "🎼 आपका गाना तैयार करने का अनुरोध भेज रहे हैं…";
     generatedAudio.hidden = true;
     downloadGeneratedAudio.hidden = true;
-    const created = await aceRequest("/release_task", {method:"POST", headers:{"Content-Type":"application/json"}, body:JSON.stringify({prompt, lyrics:lyricsToSend, audio_duration:selectedDuration, inference_steps:8, thinking:false, model:"acestep-v15-turbo"})});
+    const created = await aceRequest("/release_task", {method:"POST", headers:{"Content-Type":"application/json"}, body:JSON.stringify({prompt, lyrics:lyricsToSend, audio_duration:selectedDuration, vocal_language:vocalLanguage, audio_format:selectedAudioFormat, inference_steps:8, shift:3.0, thinking:false, model:"acestep-v15-turbo"})});
     const taskId = created && created.task_id;
     if (!taskId) throw new Error("API से task ID नहीं मिली।");
     aceStatus.textContent = "⏳ गाना बन रहा है। कृपया Colab चालू रखें; इसमें कुछ मिनट लग सकते हैं…";
@@ -909,8 +924,10 @@ document.getElementById("generateAudioBtn").addEventListener("click", async () =
         generatedAudio.src = audioUrl;
         generatedAudio.hidden = false;
         downloadGeneratedAudio.href = audioUrl;
+        downloadGeneratedAudio.download = "mera-music-ai-song." + (selectedAudioFormat === "wav" ? "wav" : "mp3");
+        downloadGeneratedAudio.textContent = selectedAudioFormat === "wav" ? "⬇️ WAV डाउनलोड करें" : "⬇️ MP3 डाउनलोड करें";
         downloadGeneratedAudio.hidden = false;
-        aceStatus.textContent = "🎉 आपका AI गाना तैयार है! नीचे Play करें या MP3 डाउनलोड करें।";
+        aceStatus.textContent = "🎉 आपका AI गाना तैयार है! नीचे Play करें या " + selectedAudioFormat.toUpperCase() + " डाउनलोड करें।";
         button.disabled = false;
         return;
       }
