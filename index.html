@@ -254,14 +254,14 @@ footer {
         <textarea id="idea" maxlength="500" placeholder="उदाहरण: हनुमान जी की कृपा, परिवार की खुशियाँ, सफलता और मेहनत..." required></textarea>
 <div style="margin-top:12px;">
   <p style="color:#ffcb70;">🎵 अपना गीत चुनें:</p>
-  <button type="button" class="btn btn-secondary" style="margin:4px;" onclick="document.getElementById('idea').value='हनुमान जी की कृपा और भक्ति';">🙏 हनुमान भजन</button>
-  <button type="button" class="btn btn-secondary" style="margin:4px;" onclick="document.getElementById('idea').value='भगवान शिव की महिमा';">🔱 शिव भजन</button>
-  <button type="button" class="btn btn-secondary" style="margin:4px;" onclick="document.getElementById('idea').value='श्री कृष्ण की लीला और प्रेम';">🦚 कृष्ण भजन</button>
-  <button type="button" class="btn btn-secondary" style="margin:4px;" onclick="document.getElementById('idea').value='प्यार और दिल की भावनाएँ';">❤️ प्रेम गीत</button>
-  <button type="button" class="btn btn-secondary" style="margin:4px;" onclick="document.getElementById('idea').value='मेहनत, सफलता और तरक्की';">💼 सफलता गीत</button>
-  <button type="button" class="btn btn-secondary" style="margin:4px;" onclick="document.getElementById('idea').value='जन्मदिन की खुशियाँ';">🎂 जन्मदिन गीत</button>
-  <button type="button" class="btn btn-secondary" style="margin:4px;" onclick="document.getElementById('idea').value='देशभक्ति और भारत की महानता';">🇮🇳 देशभक्ति गीत</button>
-  <button type="button" class="btn btn-secondary" style="margin:4px;" onclick="document.getElementById('idea').value='परिवार का प्यार और सुख शांति';">👨‍👩‍👧 परिवार गीत</button>
+  <button type="button" class="btn btn-secondary" style="margin:4px;" onclick="document.getElementById('idea').value='हनुमान जी की कृपा और भक्ति'; document.getElementById('idea').dispatchEvent(new Event('input', {bubbles:true}));">🙏 हनुमान भजन</button>
+  <button type="button" class="btn btn-secondary" style="margin:4px;" onclick="document.getElementById('idea').value='भगवान शिव की महिमा'; document.getElementById('idea').dispatchEvent(new Event('input', {bubbles:true}));">🔱 शिव भजन</button>
+  <button type="button" class="btn btn-secondary" style="margin:4px;" onclick="document.getElementById('idea').value='श्री कृष्ण की लीला और प्रेम'; document.getElementById('idea').dispatchEvent(new Event('input', {bubbles:true}));">🦚 कृष्ण भजन</button>
+  <button type="button" class="btn btn-secondary" style="margin:4px;" onclick="document.getElementById('idea').value='प्यार और दिल की भावनाएँ'; document.getElementById('idea').dispatchEvent(new Event('input', {bubbles:true}));">❤️ प्रेम गीत</button>
+  <button type="button" class="btn btn-secondary" style="margin:4px;" onclick="document.getElementById('idea').value='मेहनत, सफलता और तरक्की'; document.getElementById('idea').dispatchEvent(new Event('input', {bubbles:true}));">💼 सफलता गीत</button>
+  <button type="button" class="btn btn-secondary" style="margin:4px;" onclick="document.getElementById('idea').value='जन्मदिन की खुशियाँ'; document.getElementById('idea').dispatchEvent(new Event('input', {bubbles:true}));">🎂 जन्मदिन गीत</button>
+  <button type="button" class="btn btn-secondary" style="margin:4px;" onclick="document.getElementById('idea').value='देशभक्ति और भारत की महानता'; document.getElementById('idea').dispatchEvent(new Event('input', {bubbles:true}));">🇮🇳 देशभक्ति गीत</button>
+  <button type="button" class="btn btn-secondary" style="margin:4px;" onclick="document.getElementById('idea').value='परिवार का प्यार और सुख शांति'; document.getElementById('idea').dispatchEvent(new Event('input', {bubbles:true}));">👨‍👩‍👧 परिवार गीत</button>
 </div>
 
 
@@ -313,7 +313,7 @@ footer {
           <button class="btn btn-main" type="submit">✨ गीत के बोल तैयार करें</button>
           <button class="btn btn-secondary" type="button" id="clearBtn">साफ़ करें</button>
         </div>
-        <p class="notice">यह स्टूडियो अभी गीत के बोल तैयार करता है और नीचे आपके अपलोड किए हुए गाने सुनाता है। असली AI गायन सेवा जोड़ने का अगला चरण बाकी है।</p>
+        <p class="notice">यह स्टूडियो गीत के बोल तैयार करता है और ACE-Step कनेक्शन के माध्यम से AI गाना भी बना सकता है। गाना बनाने के लिए Colab Runtime और वर्तमान Cloudflare API लिंक चालू रखें।</p>
       </form>
 
       <div class="result" aria-live="polite">
@@ -332,7 +332,7 @@ footer {
         <h3>🎶 असली AI गाना बनाएँ — ACE-Step</h3>
         <p class="notice">Colab चालू रखें। नीचे अपना वर्तमान Cloudflare API लिंक डालें। यह अस्थायी लिंक हर नए Colab runtime पर बदल सकता है।</p>
         <label for="aceApiUrl">Colab API लिंक</label>
-        <input id="aceApiUrl" type="url" value="https://climbing-pregnancy-her-hardware.trycloudflare.com" placeholder="https://....trycloudflare.com" autocomplete="url">
+        <input id="aceApiUrl" type="url" value="" placeholder="https://....trycloudflare.com" autocomplete="url">
         <div class="actions">
           <button class="btn btn-secondary" type="button" id="checkAceBtn">🔌 API जाँचें</button>
           <button class="btn btn-main" type="button" id="generateAudioBtn">🎵 असली गाना बनाएँ (MP3)</button>
@@ -407,7 +407,7 @@ footer {
 <footer>
   <div class="wrap">
     Mera Music AI · आपके विचार, आपकी रचनात्मकता ❤️
-    <br>हिंदी, कन्नड़ और पंजाबी विकल्प उपलब्ध हैं। असली AI गायन सेवा अगला चरण है।
+    <br>हिंदी, कन्नड़ और पंजाबी विकल्प उपलब्ध हैं। ACE-Step से AI Music Generation समर्थित है।
   </div>
 </footer>
 
@@ -418,6 +418,29 @@ const output = document.getElementById("lyricsOutput");
 const statusBox = document.getElementById("status");
 
 let currentLyrics = "";
+const editableLyrics = document.getElementById("editableLyrics");
+const emptyLyricsMessage = "अपना विचार लिखकर “गीत के बोल तैयार करें” दबाएँ।";
+
+function clearDraftWhenTopicChanges() {
+  if (!currentLyrics && !editableLyrics.value.trim()) return;
+  currentLyrics = "";
+  editableLyrics.value = "";
+  output.textContent = "नया विषय चुना गया है। नए विषय के लिए गीत के बोल तैयार करें।";
+  statusBox.textContent = "पुराने गीत के बोल साफ़ कर दिए गए हैं।";
+}
+
+idea.addEventListener("input", clearDraftWhenTopicChanges);
+
+editableLyrics.addEventListener("input", function() {
+  currentLyrics = editableLyrics.value;
+  output.textContent = editableLyrics.value || "गीत के बोल खाली हैं। नया मसौदा बनाने के लिए ऊपर विषय लिखें।";
+});
+
+function getLyricsForExport() {
+  const edited = editableLyrics.value.trim();
+  currentLyrics = edited;
+  return edited;
+}
 
 function makeDraft(topic, genre, mood, language) {
   const isHanuman = genre === "hanuman";
@@ -506,16 +529,17 @@ form.addEventListener("submit", function(event) {
 });
 
 document.getElementById("copyBtn").addEventListener("click", async function() {
-  if (!currentLyrics) {
-    statusBox.textContent = "पहले गीत के बोल तैयार कीजिए।";
+  const lyrics = getLyricsForExport();
+  if (!lyrics) {
+    statusBox.textContent = "पहले गीत के बोल लिखिए या तैयार कीजिए।";
     return;
   }
   try {
-    await navigator.clipboard.writeText(currentLyrics);
+    await navigator.clipboard.writeText(lyrics);
     statusBox.textContent = "गीत के बोल कॉपी हो गए।";
   } catch (error) {
     const area = document.createElement("textarea");
-    area.value = currentLyrics;
+    area.value = lyrics;
     document.body.appendChild(area);
     area.select();
     const copied = document.execCommand("copy");
@@ -527,11 +551,12 @@ document.getElementById("copyBtn").addEventListener("click", async function() {
 });
 
 document.getElementById("downloadBtn").addEventListener("click", function() {
-  if (!currentLyrics) {
-    statusBox.textContent = "पहले गीत के बोल तैयार कीजिए।";
+  const lyrics = getLyricsForExport();
+  if (!lyrics) {
+    statusBox.textContent = "पहले गीत के बोल लिखिए या तैयार कीजिए।";
     return;
   }
-  const blob = new Blob(["\uFEFF", currentLyrics], {
+  const blob = new Blob(["\uFEFF", lyrics], {
     type: "text/plain;charset=utf-8"
   });
   const url = URL.createObjectURL(blob);
@@ -560,13 +585,22 @@ const aceUrlInput = document.getElementById("aceApiUrl");
 const aceStatus = document.getElementById("aceStatus");
 const generatedAudio = document.getElementById("generatedAudio");
 const downloadGeneratedAudio = document.getElementById("downloadGeneratedAudio");
-const currentAceUrl = "https://reservation-changed-bicycle-jon.trycloudflare.com";
-aceUrlInput.value = currentAceUrl;
+// Restore the last API URL entered on this device. Cloudflare URLs can change
+// whenever the Colab runtime restarts, so never force an outdated URL here.
+try {
+  aceUrlInput.value = localStorage.getItem("meraMusicAceApiUrl") || "";
+} catch (error) {
+  aceUrlInput.value = "";
+}
 
 function getAceBaseUrl() {
   const value = aceUrlInput.value.trim().replace(/\/+$/, "");
   if (!value || !/^https:\/\//i.test(value)) throw new Error("पहले पूरा https:// Cloudflare API लिंक डालिए।");
-  localStorage.setItem("meraMusicAceApiUrl", value);
+  try {
+    localStorage.setItem("meraMusicAceApiUrl", value);
+  } catch (error) {
+    // Continue even when browser storage is unavailable.
+  }
   return value;
 }
 
