@@ -340,6 +340,86 @@ footer {
             </select>
           </div>
         </div>
+
+        <div class="result" style="margin-top:16px;">
+          <h3>🎼 Sargam Composer — अपनी धुन के सुर चुनें</h3>
+          <p class="notice">यहाँ शुरुआती सा, सरगम, ताल और गति चुनें। ये AI को संगीत का स्पष्ट मार्गदर्शन देंगे; हर नोट की हूबहू गायकी की गारंटी नहीं है।</p>
+          <div class="two">
+            <div>
+              <label for="startingSa">शुरुआती सा किस नोट पर हो?</label>
+              <select id="startingSa">
+                <option value="">Auto — AI चुने</option>
+                <option value="C">सा = C</option>
+                <option value="C#">सा = C#</option>
+                <option value="D">सा = D</option>
+                <option value="D#">सा = D#</option>
+                <option value="E">सा = E</option>
+                <option value="F">सा = F</option>
+                <option value="F#">सा = F#</option>
+                <option value="G">सा = G</option>
+                <option value="G#">सा = G#</option>
+                <option value="A">सा = A</option>
+                <option value="A#">सा = A#</option>
+                <option value="B">सा = B</option>
+              </select>
+            </div>
+            <div>
+              <label for="sargamScale">स्केल</label>
+              <select id="sargamScale">
+                <option value="Major">Major — उजला, प्रसन्न रंग</option>
+                <option value="Minor">Minor — भावुक, गहरा रंग</option>
+              </select>
+            </div>
+          </div>
+          <div class="two">
+            <div>
+              <label for="songBpm">गति (BPM)</label>
+              <select id="songBpm">
+                <option value="auto">Auto — AI चुने</option>
+                <option value="70">70 — धीमी</option>
+                <option value="80">80 — शांत</option>
+                <option value="90" selected>90 — मध्यम</option>
+                <option value="100">100 — मध्यम तेज़</option>
+                <option value="110">110 — उत्साही</option>
+                <option value="120">120 — तेज़</option>
+                <option value="140">140 — बहुत तेज़</option>
+              </select>
+            </div>
+            <div>
+              <label for="songTala">ताल</label>
+              <select id="songTala">
+                <option value="auto">Auto — AI चुने</option>
+                <option value="keherwa">कहरवा — 8 मात्रा</option>
+                <option value="dadra">दादरा — 6 मात्रा</option>
+                <option value="teentaal">तीनताल — 16 मात्रा</option>
+                <option value="rupak">रूपक — 7 मात्रा</option>
+              </select>
+            </div>
+          </div>
+          <label for="sargamSequence">अपनी सरगम लिखें (वैकल्पिक)</label>
+          <textarea id="sargamSequence" rows="3" maxlength="240" placeholder="सा रे ग म | प म ग रे | सा — —"></textarea>
+          <p class="notice">उदाहरण: सा रे ग म | प म ग रे | सा। कोमल रे, कोमल ग या तीव्र म भी लिख सकते हैं।</p>
+          <div class="two">
+            <div>
+              <label for="melodyFlow">धुन का अंदाज़</label>
+              <select id="melodyFlow">
+                <option value="smooth">मधुर और लगातार बहती हुई</option>
+                <option value="classical">शास्त्रीय मींड और अलंकार</option>
+                <option value="folk">लोक-संगीत की चंचल धुन</option>
+                <option value="simple">सरल, याद रहने वाला मुखड़ा</option>
+              </select>
+            </div>
+            <div>
+              <label for="songOpening">गाने की शुरुआत</label>
+              <select id="songOpening">
+                <option value="alap">सा का छोटा आलाप, फिर गाना</option>
+                <option value="direct">मुखड़े का पहला शब्द सा से</option>
+                <option value="instrumental">पहले बाँसुरी/हारमोनियम पर सा</option>
+              </select>
+            </div>
+          </div>
+        </div>
+
         <label for="audioDuration">🎼 गाने की लंबाई</label>
         <select id="audioDuration">
           <option value="60">1 मिनट — छोटा टेस्ट</option>
@@ -893,7 +973,46 @@ document.getElementById("generateAudioBtn").addEventListener("click", async () =
     }[document.getElementById("raginiArrangement").value];
     const isRagini = genre === "haryanvi_ragini" || genre === "romantic_ragini";
     const raginiDirection = isRagini ? ", " + raginiVocalText + ", " + raginiArrangementText + ", folk melodic turns and call-and-response refrain" : "";
-    const prompt = styleText + ", " + moodText + ", " + voiceText + raginiDirection + ", language: " + languageText + ", natural expressive lead vocal, stable pitch, accurate regional pronunciation, clearly articulated lyrics, balanced vocal over accompaniment, warm full-range folk arrangement, controlled low end, clean studio mix, original melody and original lyrics only, no imitation of any named singer or existing recording";
+
+    const startingSa = document.getElementById("startingSa").value;
+    const sargamScale = document.getElementById("sargamScale").value;
+    const keyScale = startingSa ? startingSa + " " + sargamScale : "";
+    const selectedBpmRaw = document.getElementById("songBpm").value;
+    const selectedBpm = selectedBpmRaw === "auto" ? null : Number(selectedBpmRaw);
+    const selectedTala = document.getElementById("songTala").value;
+    const talaDetails = {
+      auto: {description:"natural Indian song rhythm", timeSignature:""},
+      keherwa: {description:"Keherwa taal, 8 matras, clear 4-beat groove", timeSignature:"4"},
+      dadra: {description:"Dadra taal, 6 matras, lilting 6/8 groove", timeSignature:"6"},
+      teentaal: {description:"Teen taal, 16-matra cycle with clear sam and taal accents", timeSignature:"4"},
+      rupak: {description:"Rupak taal, 7-matra cycle with clear sam and taal accents", timeSignature:""}
+    }[selectedTala];
+    const timeSignature = talaDetails.timeSignature;
+    const sargamSequence = document.getElementById("sargamSequence").value.trim().replace(/\\s+/g, " ").slice(0, 180);
+    const melodyFlow = {
+      smooth:"smooth legato melody, connected vocal phrases, no unintended gaps",
+      classical:"expressive Indian classical meend and ornamentation, controlled notes",
+      folk:"lively folk melody with flowing phrases and rhythmic responses",
+      simple:"simple memorable singable melody with a strong repeating hook"
+    }[document.getElementById("melodyFlow").value];
+    const songOpening = {
+      alap:"begin with a short sustained Sa alap before the lyrics",
+      direct:"begin the first sung lyric phrase on Sa",
+      instrumental:"open with harmonium or flute playing Sa, then bring in the lead vocal"
+    }[document.getElementById("songOpening").value];
+    const sargamDirection = sargamSequence
+      ? "use this Indian sargam as the melody pitch contour, not as spoken instructions: " + sargamSequence
+      : "begin the lead melody on Sa and keep the tune coherent";
+    const compactStyle = {
+      haryanvi_ragini:"Haryanvi folk Ragini, dholak, harmonium and sarangi",
+      romantic_ragini:"romantic Haryanvi folk Ragini, dholak, harmonium and sarangi"
+    }[genre] || styleText;
+    const prompt = [
+      compactStyle, moodText, voiceText, "language: " + languageText,
+      isRagini ? raginiVocalText + ", " + raginiArrangementText : "",
+      songOpening, sargamDirection, talaDetails.description, melodyFlow,
+      "natural expressive singing, clear diction, stable pitch, continuous flowing rhythm, balanced accompaniment"
+    ].filter(Boolean).join(", ").slice(0, 512);
     const selectedDuration = Number(document.getElementById("audioDuration").value);
     const selectedAudioFormat = document.getElementById("audioFormat").value;
     const selectedSteps = Number(document.getElementById("generationDetail").value);
@@ -908,7 +1027,7 @@ document.getElementById("generateAudioBtn").addEventListener("click", async () =
     aceStatus.textContent = "🎼 आपका गाना तैयार करने का अनुरोध भेज रहे हैं…";
     generatedAudio.hidden = true;
     downloadGeneratedAudio.hidden = true;
-    const created = await aceRequest("/release_task", {method:"POST", headers:{"Content-Type":"application/json"}, body:JSON.stringify({prompt, lyrics:lyricsToSend, audio_duration:selectedDuration, vocal_language:vocalLanguage, audio_format:selectedAudioFormat, inference_steps:selectedSteps, shift:3.0, thinking:false, model:"acestep-v15-turbo"})});
+    const created = await aceRequest("/release_task", {method:"POST", headers:{"Content-Type":"application/json"}, body:JSON.stringify({prompt, lyrics:lyricsToSend, audio_duration:selectedDuration, vocal_language:vocalLanguage, audio_format:selectedAudioFormat, inference_steps:selectedSteps, bpm:selectedBpm, key_scale:keyScale, time_signature:timeSignature, shift:3.0, thinking:false, model:"acestep-v15-turbo"})});
     const taskId = created && created.task_id;
     if (!taskId) throw new Error("API से task ID नहीं मिली।");
     aceStatus.textContent = "⏳ गाना बन रहा है। कृपया Colab चालू रखें; इसमें कुछ मिनट लग सकते हैं…";
