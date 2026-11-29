@@ -270,6 +270,7 @@ footer {
             <label for="language">गीत की भाषा</label>
             <select id="language">
               <option value="Hindi">हिंदी</option>
+              <option value="Haryanvi">हरियाणवी</option>
               <option value="Kannada">ಕನ್ನಡ (Kannada)</option>
               <option value="Punjabi">ਪੰਜਾਬੀ (Punjabi)</option>
               <option value="Hinglish">हिंदी और अंग्रेज़ी</option>
@@ -280,6 +281,8 @@ footer {
             <select id="genre">
               <option value="bhajan">भक्ति गीत / भजन</option>
               <option value="hanuman">हनुमान जी का भजन</option>
+              <option value="haryanvi_ragini">हरियाणवी लोक रागिनी</option>
+              <option value="romantic_ragini">रोमांटिक रागिनी</option>
               <option value="motivation">प्रेरणादायक गीत</option>
               <option value="love">प्रेम गीत</option>
               <option value="happy">खुशी का गीत</option>
@@ -303,6 +306,7 @@ footer {
             <select id="mood">
               <option value="peaceful">शांत और मधुर</option>
               <option value="energetic">जोश से भरा</option>
+              <option value="romantic">रोमांटिक</option>
               <option value="emotional">भावुक</option>
               <option value="festive">उत्सव जैसा</option>
             </select>
@@ -407,7 +411,7 @@ footer {
 <footer>
   <div class="wrap">
     Mera Music AI · आपके विचार, आपकी रचनात्मकता ❤️
-    <br>हिंदी, कन्नड़ और पंजाबी विकल्प उपलब्ध हैं। ACE-Step से AI Music Generation समर्थित है।
+    <br>हिंदी, हरियाणवी, कन्नड़ और पंजाबी विकल्प उपलब्ध हैं। ACE-Step से AI Music Generation समर्थित है।
   </div>
 </footer>
 
@@ -450,7 +454,30 @@ function makeDraft(topic, genre, mood, language) {
   let verse;
   let chorus;
 
-  if (isHanuman) {
+  if (genre === "haryanvi_ragini" || genre === "romantic_ragini") {
+    const romanticRagini = genre === "romantic_ragini";
+    if (language === "Haryanvi") {
+      opening = romanticRagini
+        ? "तेरी मुस्कान पे दिल यो हारे,\nसाँझ सवेरे नाम पुकारे।"
+        : "ढोलक की थाप पे रागिनी गाऊँ,\nअपणे गाँव की बात सुनाऊँ।";
+      verse = romanticRagini
+        ? "तेरी बोली मीठी लागे,\nमन में नई उमंग जगावे।\nचाँदनी रात कहानी कहे,\nदिल तेरे संग सपने बुने।"
+        : "खेतां की खुशबू, गाँव की शान,\nमेहनत और अपनापन पहचान।\nहँसी-ठिठोली, मेल-मिलाप,\nरागिनी में बसै हर बात।";
+      chorus = romanticRagini
+        ? "ओ साथी, साथ निभाइयो,\nप्यार की रागणी सुनाइयो।"
+        : "अरे सुन ले भाई, सुन ले बहना,\nअपणी बोली, अपणा गहना।";
+    } else {
+      opening = romanticRagini
+        ? "तेरी मुस्कान से मौसम सँवारे,\nदिल हर पल तेरा नाम पुकारे।"
+        : "ढोलक की थाप पर गीत सुनाएँ,\nअपने गाँव की बात बताएँ।";
+      verse = romanticRagini
+        ? "तेरी बातों में मिठास रहे,\nहर दिन दिल के पास रहे।\nचाँद सितारे गवाही दें,\nहम सपनों के रास्ते लें।"
+        : "मिट्टी की खुशबू, गाँव की शान,\nमेहनत और अपनापन पहचान।\nहँसी-ठिठोली, मेल-मिलाप,\nलोकधुनों में जीवन की छाप।";
+      chorus = romanticRagini
+        ? "ओ साथी, साथ निभाना,\nप्यार की धुन फिर से सुनाना।"
+        : "सुन लो भाई, सुन लो बहना,\nअपनी बोली, अपना गहना।";
+    }
+  } else if (isHanuman) {
     opening = "जय हनुमान, जय बजरंगबली,\nआपकी कृपा से राहें खिलीं।";
     verse = "संकट में आप सहारा बनें,\nमन में विश्वास के दीप जलें।\nसेवा और साहस का मार्ग दिखाएँ,\nआपके चरणों में शीश झुकाएँ।";
     chorus = "हे हनुमान, मेरी लाज रखना,\nसच्चाई का हरदम साथ रखना।";
@@ -480,6 +507,8 @@ function makeDraft(topic, genre, mood, language) {
     opening = "धीमी हवा में आशा जागे,\nमन का हर कोना रोशन हो जाए।\n\n" + opening;
   } else if (mood === "energetic") {
     opening = "नई उमंग, नया अरमान,\nदिल में जोश और ऊँची उड़ान!\n\n" + opening;
+  } else if (mood === "romantic") {
+    opening = "दिल में मीठे सपने जागें,\nप्यार के रंग हर ओर छाएँ।\n\n" + opening;
   } else if (mood === "emotional") {
     opening = "दिल की आवाज़ आज ये कहती,\nआशा हर मुश्किल में साथ रहती।\n\n" + opening;
   } else {
@@ -645,9 +674,25 @@ document.getElementById("generateAudioBtn").addEventListener("click", async () =
     const mood = document.getElementById("mood").value;
     const voice = document.getElementById("voice").value;
     const voiceText = {male:"deep mature male lead vocal", female:"female lead vocal", duet:"male and female duet vocals", chorus:"group chorus vocals"}[voice];
-    const styleText = {bhajan:"devotional Indian bhajan", hanuman:"powerful Hanuman devotional bhajan", motivation:"uplifting motivational song", love:"romantic song", happy:"joyful celebratory song", prayer:"peaceful spiritual prayer"}[genre];
-    const moodText = {peaceful:"peaceful and melodious", energetic:"energetic and powerful", emotional:"deeply emotional", festive:"festive"}[mood];
-    const prompt = styleText + ", " + moodText + ", " + voiceText + ", language: " + language + ", Indian instruments, polished studio recording, clear pronunciation";
+    const styleText = {
+      bhajan:"devotional Indian bhajan",
+      hanuman:"powerful Hanuman devotional bhajan",
+      haryanvi_ragini:"original traditional Haryanvi folk Ragini, lively North Indian folk stage energy, expressive regional vocal phrasing, conversational call-and-response refrain, dholak-led folk rhythm, harmonium melody and sarangi or been-like melodic fills",
+      romantic_ragini:"original romantic Haryanvi Ragini, expressive melodic folk lead vocal, playful call-and-response refrain, lilting dholak rhythm, harmonium melody and sarangi or been-like melodic fills",
+      motivation:"uplifting motivational song",
+      love:"romantic song",
+      happy:"joyful celebratory song",
+      prayer:"peaceful spiritual prayer"
+    }[genre];
+    const moodText = {
+      peaceful:"peaceful and melodious",
+      energetic:"energetic and powerful",
+      romantic:"romantic, warm and expressive",
+      emotional:"deeply emotional",
+      festive:"festive"
+    }[mood];
+    const languageText = language === "Haryanvi" ? "Haryanvi dialect" : language;
+    const prompt = styleText + ", " + moodText + ", " + voiceText + ", language: " + languageText + ", original melody and original lyrics only, Indian folk instruments, polished studio recording, clear pronunciation";
     button.disabled = true;
     aceStatus.textContent = "🎼 आपका गाना तैयार करने का अनुरोध भेज रहे हैं…";
     generatedAudio.hidden = true;
