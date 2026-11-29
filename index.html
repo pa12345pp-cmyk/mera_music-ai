@@ -981,48 +981,55 @@ document.getElementById("generateAudioBtn").addEventListener("click", async () =
     const selectedBpm = selectedBpmRaw === "auto" ? null : Number(selectedBpmRaw);
     const selectedTala = document.getElementById("songTala").value;
     const talaDetails = {
-      auto: {description:"natural Indian song rhythm", timeSignature:""},
-      keherwa: {description:"Keherwa taal, 8 matras, clear 4-beat groove", timeSignature:"4"},
-      dadra: {description:"Dadra taal, 6 matras, lilting 6/8 groove", timeSignature:"6"},
-      teentaal: {description:"Teen taal, 16-matra cycle with clear sam and taal accents", timeSignature:"4"},
-      rupak: {description:"Rupak taal, 7-matra cycle with clear sam and taal accents", timeSignature:""}
+      auto: {description:"natural Indian rhythm", timeSignature:""},
+      keherwa: {description:"Keherwa 8-matra cycle", timeSignature:"4"},
+      dadra: {description:"Dadra 6-matra cycle", timeSignature:"6"},
+      teentaal: {description:"Teen taal 16-matra cycle", timeSignature:"4"},
+      rupak: {description:"Rupak 7-matra cycle", timeSignature:""}
     }[selectedTala];
     const timeSignature = talaDetails.timeSignature;
     const sargamSequence = document.getElementById("sargamSequence").value.trim().replace(/\s+/g, " ").slice(0, 120);
     const melodyFlow = {
-      smooth:"smooth connected legato phrases",
-      classical:"Indian classical meend and ornamentation",
-      folk:"lively flowing folk melody",
-      simple:"simple memorable repeating hook"
+      smooth:"legato melody",
+      classical:"meend ornamentation",
+      folk:"flowing folk melody",
+      simple:"memorable hook"
     }[document.getElementById("melodyFlow").value];
     const songOpening = {
-      alap:"short sustained Sa alap first",
-      direct:"start lyrics on Sa",
-      instrumental:"flute or harmonium plays Sa first"
+      alap:"short Sa alap first",
+      direct:"lyrics start on Sa",
+      instrumental:"flute plays Sa first"
     }[document.getElementById("songOpening").value];
     const sargamDirection = sargamSequence
-      ? "Sargam contour, do not sing these instructions: " + sargamSequence
+      ? "Sargam (not lyrics): " + sargamSequence
       : "melody starts on Sa";
     const compactStyle = {
       haryanvi_ragini:"Haryanvi folk Ragini, dholak, harmonium, sarangi",
       romantic_ragini:"romantic Haryanvi folk Ragini, dholak, harmonium, sarangi"
     }[genre] || styleText;
     const compactRaginiVocal = {
-      open_male:"open-throated male folk vocal",
-      romantic_folk:"warm romantic folk vocal",
-      duet_call_response:"male-female folk call and response",
-      stage_folk:"projected live-stage folk vocal"
+      open_male:"open male folk",
+      romantic_folk:"romantic folk",
+      duet_call_response:"male-female call response",
+      stage_folk:"stage folk vocal"
     }[document.getElementById("raginiVocal").value];
     const compactRaginiArrangement = {
       dholak_harmonium_sarangi:"dholak, harmonium, sarangi",
       dholak_harmonium_been:"dholak, harmonium, been",
-      folk_stage:"dholak, nagara, harmonium, claps"
+      folk_stage:"dholak, nagara, harmonium"
     }[document.getElementById("raginiArrangement").value];
+    const compactMood = {
+      peaceful:"peaceful", energetic:"energetic", romantic:"romantic",
+      emotional:"emotional", festive:"festive"
+    }[mood];
+    const compactVoice = {
+      male:"male lead", female:"female lead", duet:"duet vocals", chorus:"group chorus"
+    }[voice];
     const prompt = [
-      compactStyle, moodText, voiceText, "language: " + languageText,
+      compactStyle, compactMood, compactVoice, "lang: " + vocalLanguage,
       isRagini ? compactRaginiVocal + ", " + compactRaginiArrangement : "",
       songOpening, sargamDirection, talaDetails.description, melodyFlow,
-      "expressive clear singing, stable pitch, steady beat, continuous connected vocal"
+      "clear diction, stable pitch, steady beat, connected vocal"
     ].filter(Boolean).join("; ").slice(0, 512);
     const selectedDuration = Number(document.getElementById("audioDuration").value);
     const selectedAudioFormat = document.getElementById("audioFormat").value;
