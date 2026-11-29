@@ -340,6 +340,20 @@ footer {
             </select>
           </div>
         </div>
+        <label for="audioDuration">🎼 गाने की लंबाई</label>
+        <select id="audioDuration">
+          <option value="60">1 मिनट — छोटा टेस्ट</option>
+          <option value="120">2 मिनट</option>
+          <option value="180">3 मिनट</option>
+          <option value="240">4 मिनट</option>
+          <option value="300">5 मिनट</option>
+          <option value="360">6 मिनट</option>
+          <option value="366">6 मिनट 6 सेकंड — संदर्भ रागिनी 2</option>
+          <option value="470">7 मिनट 50 सेकंड — संदर्भ रागिनी 1</option>
+          <option value="480">8 मिनट</option>
+          <option value="600">10 मिनट — GPU क्षमता पर निर्भर</option>
+        </select>
+        <p class="notice">लंबा गाना बनाने में ज्यादा समय लग सकता है। उपलब्ध अधिकतम अवधि Colab GPU और ACE-Step configuration पर निर्भर करेगी।</p>
 
         <div class="actions">
           <button class="btn btn-main" type="submit">✨ गीत के बोल तैयार करें</button>
@@ -485,6 +499,7 @@ function setRaginiPreset(type) {
   document.getElementById("voice").value = romantic ? "male" : "duet";
   document.getElementById("raginiVocal").value = romantic ? "romantic_folk" : "duet_call_response";
   document.getElementById("raginiArrangement").value = "dholak_harmonium_sarangi";
+  document.getElementById("audioDuration").value = romantic ? "470" : "366";
   idea.dispatchEvent(new Event("input", {bubbles:true}));
   idea.focus();
 }
@@ -753,7 +768,7 @@ document.getElementById("generateAudioBtn").addEventListener("click", async () =
     aceStatus.textContent = "🎼 आपका गाना तैयार करने का अनुरोध भेज रहे हैं…";
     generatedAudio.hidden = true;
     downloadGeneratedAudio.hidden = true;
-    const created = await aceRequest("/release_task", {method:"POST", headers:{"Content-Type":"application/json"}, body:JSON.stringify({prompt, lyrics:lyricsToSend, audio_duration:60, inference_steps:8, thinking:false, model:"acestep-v15-turbo"})});
+    const created = await aceRequest("/release_task", {method:"POST", headers:{"Content-Type":"application/json"}, body:JSON.stringify({prompt, lyrics:lyricsToSend, audio_duration:Number(document.getElementById("audioDuration").value), inference_steps:8, thinking:false, model:"acestep-v15-turbo"})});
     const taskId = created && created.task_id;
     if (!taskId) throw new Error("API से task ID नहीं मिली।");
     aceStatus.textContent = "⏳ गाना बन रहा है। कृपया Colab चालू रखें; इसमें कुछ मिनट लग सकते हैं…";
