@@ -263,6 +263,14 @@ footer {
   <button type="button" class="btn btn-secondary" style="margin:4px;" onclick="document.getElementById('idea').value='देशभक्ति और भारत की महानता'; document.getElementById('idea').dispatchEvent(new Event('input', {bubbles:true}));">🇮🇳 देशभक्ति गीत</button>
   <button type="button" class="btn btn-secondary" style="margin:4px;" onclick="document.getElementById('idea').value='परिवार का प्यार और सुख शांति'; document.getElementById('idea').dispatchEvent(new Event('input', {bubbles:true}));">👨‍👩‍👧 परिवार गीत</button>
 </div>
+<div class="result" style="margin-top:14px;">
+  <h3>🎤 आपकी भेजी Ragini फाइलों के अनुसार</h3>
+  <p class="notice">इन विकल्पों से नई और मौलिक रागिनी बनेगी। संदर्भ गीतों के बोल, धुन या किसी गायक की आवाज़ की नकल नहीं की जाएगी।</p>
+  <div class="actions">
+    <button type="button" class="btn btn-secondary" onclick="setRaginiPreset('romantic')">❤️ Romantic Haryanvi Ragini</button>
+    <button type="button" class="btn btn-secondary" onclick="setRaginiPreset('folk')">🥁 Traditional Haryanvi Ragini</button>
+  </div>
+</div>
 
 
         <div class="two">
@@ -309,6 +317,26 @@ footer {
               <option value="romantic">रोमांटिक</option>
               <option value="emotional">भावुक</option>
               <option value="festive">उत्सव जैसा</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="two">
+          <div>
+            <label for="raginiVocal">रागिनी गायकी का अंदाज़</label>
+            <select id="raginiVocal">
+              <option value="open_male">खुली और दमदार पुरुष लोक आवाज़</option>
+              <option value="romantic_folk">मधुर रोमांटिक लोक गायकी</option>
+              <option value="duet_call_response">पुरुष-महिला सवाल-जवाब गायकी</option>
+              <option value="stage_folk">जोशीली मंचीय लोक गायकी</option>
+            </select>
+          </div>
+          <div>
+            <label for="raginiArrangement">रागिनी के वाद्य</label>
+            <select id="raginiArrangement">
+              <option value="dholak_harmonium_sarangi">ढोलक + हारमोनियम + सारंगी</option>
+              <option value="dholak_harmonium_been">ढोलक + हारमोनियम + बीन</option>
+              <option value="folk_stage">ढोलक + नगाड़ा + हारमोनियम + लोक तालियाँ</option>
             </select>
           </div>
         </div>
@@ -444,6 +472,21 @@ function getLyricsForExport() {
   const edited = editableLyrics.value.trim();
   currentLyrics = edited;
   return edited;
+}
+
+function setRaginiPreset(type) {
+  const romantic = type === "romantic";
+  idea.value = romantic
+    ? "तेरी अदा, प्यार भरी बात और हरियाणवी गाँव की रंगीन शाम पर एक मौलिक रोमांटिक रागिनी"
+    : "हरियाणा की मिट्टी, गाँव की शान, लोक जीवन और हँसी-ठिठोली पर एक मौलिक पारंपरिक रागिनी";
+  document.getElementById("language").value = "Haryanvi";
+  document.getElementById("genre").value = romantic ? "romantic_ragini" : "haryanvi_ragini";
+  document.getElementById("mood").value = romantic ? "romantic" : "energetic";
+  document.getElementById("voice").value = romantic ? "male" : "duet";
+  document.getElementById("raginiVocal").value = romantic ? "romantic_folk" : "duet_call_response";
+  document.getElementById("raginiArrangement").value = "dholak_harmonium_sarangi";
+  idea.dispatchEvent(new Event("input", {bubbles:true}));
+  idea.focus();
 }
 
 function makeDraft(topic, genre, mood, language) {
@@ -692,7 +735,20 @@ document.getElementById("generateAudioBtn").addEventListener("click", async () =
       festive:"festive"
     }[mood];
     const languageText = language === "Haryanvi" ? "Haryanvi dialect" : language;
-    const prompt = styleText + ", " + moodText + ", " + voiceText + ", language: " + languageText + ", original melody and original lyrics only, Indian folk instruments, polished studio recording, clear pronunciation";
+    const raginiVocalText = {
+      open_male:"powerful open-throated regional male folk lead vocal",
+      romantic_folk:"warm expressive romantic folk singing with melodic ornamentation",
+      duet_call_response:"male and female folk call-and-response duet with conversational exchanges",
+      stage_folk:"energetic live-stage folk delivery with strong projection and audience-response feel"
+    }[document.getElementById("raginiVocal").value];
+    const raginiArrangementText = {
+      dholak_harmonium_sarangi:"dholak groove, harmonium lead phrases, expressive sarangi fills",
+      dholak_harmonium_been:"dholak groove, harmonium lead phrases, been-like melodic responses",
+      folk_stage:"energetic dholak and nagara rhythm, harmonium phrases, folk claps"
+    }[document.getElementById("raginiArrangement").value];
+    const isRagini = genre === "haryanvi_ragini" || genre === "romantic_ragini";
+    const raginiDirection = isRagini ? ", " + raginiVocalText + ", " + raginiArrangementText + ", folk melodic turns and call-and-response refrain" : "";
+    const prompt = styleText + ", " + moodText + ", " + voiceText + raginiDirection + ", language: " + languageText + ", original melody and original lyrics only, no imitation of any named singer or existing recording, polished studio recording, clear pronunciation";
     button.disabled = true;
     aceStatus.textContent = "🎼 आपका गाना तैयार करने का अनुरोध भेज रहे हैं…";
     generatedAudio.hidden = true;
