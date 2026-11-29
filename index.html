@@ -354,6 +354,13 @@ footer {
           <option value="600">10 मिनट — GPU क्षमता पर निर्भर</option>
         </select>
         <p class="notice">लंबा गाना बनाने में ज्यादा समय लग सकता है। उपलब्ध अधिकतम अवधि Colab GPU और ACE-Step configuration पर निर्भर करेगी।</p>
+        <label for="generationDetail">🎚️ Generation Detail</label>
+        <select id="generationDetail">
+          <option value="8" selected>Recommended — 8 steps (तेज़ और स्थिर)</option>
+          <option value="12">High Detail — 12 steps (धीमा, परीक्षण)</option>
+          <option value="16">Maximum Detail — 16 steps (और धीमा, परीक्षण)</option>
+        </select>
+        <p class="notice">Turbo मॉडल में 8 steps आधिकारिक सुझाया मान है। 12 या 16 steps अधिक समय ले सकते हैं और परिणाम की गुणवत्ता मॉडल पर निर्भर रहेगी।</p>
         <label for="audioFormat">🎧 Audio Quality Format</label>
         <select id="audioFormat">
           <option value="wav" selected>WAV — बेहतर editing / lossless file</option>
@@ -889,15 +896,19 @@ document.getElementById("generateAudioBtn").addEventListener("click", async () =
     const prompt = styleText + ", " + moodText + ", " + voiceText + raginiDirection + ", language: " + languageText + ", natural expressive lead vocal, stable pitch, accurate regional pronunciation, clearly articulated lyrics, balanced vocal over accompaniment, warm full-range folk arrangement, controlled low end, clean studio mix, original melody and original lyrics only, no imitation of any named singer or existing recording";
     const selectedDuration = Number(document.getElementById("audioDuration").value);
     const selectedAudioFormat = document.getElementById("audioFormat").value;
+    const selectedSteps = Number(document.getElementById("generationDetail").value);
+    if (![8, 12, 16].includes(selectedSteps)) {
+      throw new Error("Generation Detail में 8, 12 या 16 steps चुनिए।");
+    }
     if (!Number.isFinite(selectedDuration) || selectedDuration < 10 || selectedDuration > 600) {
       throw new Error("गाने की अवधि 10 से 600 सेकंड के बीच चुनिए।");
     }
-    const maxWaitMinutes = Math.max(15, Math.ceil(selectedDuration / 60) * 5);
+    const maxWaitMinutes = Math.max(15, Math.ceil(selectedDuration / 60) * 5 * (selectedSteps / 8));
     button.disabled = true;
     aceStatus.textContent = "🎼 आपका गाना तैयार करने का अनुरोध भेज रहे हैं…";
     generatedAudio.hidden = true;
     downloadGeneratedAudio.hidden = true;
-    const created = await aceRequest("/release_task", {method:"POST", headers:{"Content-Type":"application/json"}, body:JSON.stringify({prompt, lyrics:lyricsToSend, audio_duration:selectedDuration, vocal_language:vocalLanguage, audio_format:selectedAudioFormat, inference_steps:8, shift:3.0, thinking:false, model:"acestep-v15-turbo"})});
+    const created = await aceRequest("/release_task", {method:"POST", headers:{"Content-Type":"application/json"}, body:JSON.stringify({prompt, lyrics:lyricsToSend, audio_duration:selectedDuration, vocal_language:vocalLanguage, audio_format:selectedAudioFormat, inference_steps:selectedSteps, shift:3.0, thinking:false, model:"acestep-v15-turbo"})});
     const taskId = created && created.task_id;
     if (!taskId) throw new Error("API से task ID नहीं मिली।");
     aceStatus.textContent = "⏳ गाना बन रहा है। कृपया Colab चालू रखें; इसमें कुछ मिनट लग सकते हैं…";
