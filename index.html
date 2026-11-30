@@ -670,6 +670,16 @@ footer {
             <option value="devotional">Devotional DJ Bhajan</option>
             <option value="folk">Folk Dhol DJ</option>
           </select>
+          <label for="djRemixBpm">Remix की Beat (BPM)</label>
+          <select id="djRemixBpm">
+            <option value="100">100 — हल्की Desi Beat</option>
+            <option value="110">110 — Folk Dance</option>
+            <option value="120">120 — Dance</option>
+            <option value="128" selected>128 — Club Standard</option>
+            <option value="135">135 — तेज़ DJ</option>
+            <option value="145">145 — High Energy</option>
+            <option value="150">150 — Festival</option>
+          </select>
           <label for="djRemixStrength">मूल गाने को कितना बचाना है: <strong id="djRemixStrengthValue">0.75</strong></label>
           <input id="djRemixStrength" type="range" min="0.1" max="1" step="0.05" value="0.75">
           <p class="notice">ज्यादा मान (0.8–1.0) मूल melody/structure को ज्यादा बचाने की कोशिश करता है; कम मान (0.3–0.5) ज्यादा बदलाव की अनुमति देता है। मॉडल का परिणाम बदल सकता है।</p>
@@ -1399,7 +1409,27 @@ document.getElementById("generateAudioBtn").addEventListener("click", async () =
    return null;
  }
 
- async function submitDjTask(options) {
+ function readDjAudioDuration(file) {
+  return new Promise(function(resolve, reject) {
+    const objectUrl = URL.createObjectURL(file);
+    const probe = new Audio();
+    probe.preload = "metadata";
+    probe.onloadedmetadata = function() {
+      const seconds = probe.duration;
+      URL.revokeObjectURL(objectUrl);
+      if (!Number.isFinite(seconds) || seconds <= 0) {
+        reject(new Error("इस ऑडियो की अवधि पढ़ी नहीं जा सकी। MP3 या WAV फ़ाइल फिर चुनें।"));
+      } else resolve(Math.ceil(seconds));
+    };
+    probe.onerror = function() {
+      URL.revokeObjectURL(objectUrl);
+      reject(new Error("ऑडियो फ़ाइल पढ़ी नहीं जा सकी। दूसरी MP3/WAV फ़ाइल आज़माएँ।"));
+    };
+    probe.src = objectUrl;
+  });
+}
+
+async function submitDjTask(options) {
    const created = await aceRequest("/release_task", options.requestOptions);
    const taskId = created && created.task_id;
    if (!taskId) throw new Error("ACE-Step API से task ID नहीं मिली।");
@@ -1486,6 +1516,9 @@ document.getElementById("generateAudioBtn").addEventListener("click", async () =
      const style = document.getElementById("djRemixStyle").value;
      const customInstruction = document.getElementById("djRemixInstruction").value.trim();
      const strength = Number(remixStrength.value);
+     const bpm = Number(document.getElementById("djRemixBpm").value);
+     status.textContent = "🔎 अपलोड की गई फ़ाइल की अवधि पढ़ी जा रही है…";
+     const duration = await readDjAudioDuration(file);
      const stylePrompt = djStyleText[style];
      const instruction = "Create a DJ cover/remix of the uploaded source song. " + stylePrompt +
        (customInstruction ? ". Extra direction: " + customInstruction : "") +
@@ -1496,6 +1529,8 @@ document.getElementById("generateAudioBtn").addEventListener("click", async () =
      formData.append("prompt", stylePrompt);
      formData.append("instruction", instruction);
      formData.append("audio_cover_strength", String(strength));
+     formData.append("audio_duration", String(duration));
+     formData.append("bpm", String(bpm));
      formData.append("audio_format", "mp3");
      formData.append("inference_steps", "8");
      formData.append("thinking", "false");
@@ -1506,7 +1541,7 @@ document.getElementById("generateAudioBtn").addEventListener("click", async () =
      // Do not set Content-Type manually; the browser adds the multipart boundary.
      await submitDjTask({
        requestOptions:{method:"POST",body:formData},
-       duration:90, status, audio, download, output
+       duration, status, audio, download, output
      });
    } catch (error) {
      status.textContent = "❌ " + error.message + (String(error.message).toLowerCase().includes("fetch") ? " — Colab/API बंद हो सकती है या API CORS अनुमति नहीं दे रही।" : "");
