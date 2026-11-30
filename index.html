@@ -743,7 +743,7 @@ footer {
         <button class="btn btn-secondary" type="button" data-dj-prompt="Devotional Indian DJ bhajan video, joyful devotees dancing respectfully in a festive temple courtyard, glowing diyas, saffron flags, devotional stage with dhol and electronic music lights, uplifting atmosphere, cinematic camera movement.">भक्ति DJ</button>
         <button class="btn btn-secondary" type="button" id="copyDjVideoPrompt">📋 Prompt कॉपी करें</button>
       </div>
-      <p class="notice">ऊपर अपना MP3/WAV ट्रैक डाउनलोड करके इस बाहरी Studio में Audio → Video विकल्प से मैन्युअली अपलोड करें। Prompt को कॉपी करके वहाँ डालें। इस संस्करण में वेबसाइट और बाहरी AI Studio के बीच अपने-आप ऑडियो ट्रांसफर नहीं होता।</p>
+      <p class="notice">ऊपर अपना DJ MP3/WAV डाउनलोड करके इस बाहरी Studio में Audio → Video विकल्प से मैन्युअली अपलोड करें। Prompt कॉपी करके वहाँ डालें। पहले 4–6 सेकंड के छोटे क्लिप टेस्ट करें; पूरे गाने के लिए कई क्लिप जोड़ने पड़ सकते हैं। इस संस्करण में वेबसाइट और बाहरी AI Studio के बीच अपने-आप ऑडियो ट्रांसफर नहीं होता।</p>
       <iframe
         class="video-studio-frame dj-video-frame"
         src="https://techfreakworm-ltx2-3-studio.hf.space/"
@@ -1444,7 +1444,7 @@ document.getElementById("generateAudioBtn").addEventListener("click", async () =
      const language = document.getElementById("djNewLanguage").value;
      const bpm = Number(document.getElementById("djNewBpm").value);
      const duration = Number(document.getElementById("djNewDuration").value);
-     const lyrics = document.getElementById("djNewLyrics").value.trim() || "[inst]";
+     const lyrics = document.getElementById("djNewLyrics").value.trim() || "[Instrumental]";
      const voiceDirection = djVoiceText[voice];
      const prompt = [djStyleText[style], voiceDirection, "topic: " + topic, "language: " + djLanguageCode[language], "tempo " + bpm + " BPM", "clean balanced master, steady rhythm, no clipping"].join("; ").slice(0,512);
      const payload = {
@@ -1479,6 +1479,7 @@ document.getElementById("generateAudioBtn").addEventListener("click", async () =
    try {
      const file = document.getElementById("djRemixFile").files[0];
      if (!file) throw new Error("पहले अपना MP3 या WAV गाना चुनें।");
+     if (file.size > 50 * 1024 * 1024) throw new Error("कृपया 50 MB से छोटी ऑडियो फ़ाइल अपलोड करें।");
      if (!file.type.startsWith("audio/") && !/\.(mp3|wav|flac|m4a|ogg)$/i.test(file.name)) {
        throw new Error("कृपया MP3, WAV, FLAC, M4A या OGG ऑडियो फ़ाइल चुनें।");
      }
