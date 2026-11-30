@@ -1474,12 +1474,14 @@ async function submitDjTask(options) {
      const language = document.getElementById("djNewLanguage").value;
      const bpm = Number(document.getElementById("djNewBpm").value);
      const duration = Number(document.getElementById("djNewDuration").value);
-     const lyrics = document.getElementById("djNewLyrics").value.trim() || "[Instrumental]";
-     const voiceDirection = djVoiceText[voice];
+     const typedLyrics = document.getElementById("djNewLyrics").value.trim();
+     const isInstrumental = voice === "instrumental" || !typedLyrics;
+     const lyrics = isInstrumental ? "[Instrumental]" : typedLyrics;
+     const voiceDirection = isInstrumental ? djVoiceText.instrumental : djVoiceText[voice];
      const prompt = [djStyleText[style], voiceDirection, "topic: " + topic, "language: " + djLanguageCode[language], "tempo " + bpm + " BPM", "clean balanced master, steady rhythm, no clipping"].join("; ").slice(0,512);
      const payload = {
        prompt, lyrics, audio_duration:duration, vocal_language:djLanguageCode[language],
-       audio_format:"mp3", inference_steps:8, bpm, time_signature:"4",
+       audio_format:"mp3", inference_steps:8, bpm, time_signature:"4", shift:3.0,
        thinking:false, model:"acestep-v15-turbo"
      };
      button.disabled = true;
