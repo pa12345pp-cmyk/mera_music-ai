@@ -740,30 +740,31 @@ footer {
       <p class="sub">ऊपर बनाया गया DJ ट्रैक डाउनलोड करें, फिर यहाँ Audio → Video मोड में अपलोड करके DJ Stage, Dance, Lights और कलाकारों वाले दृश्य बनाएँ।</p>
     </div>
     <div class="video-studio-panel">
-      <h3>DJ Video Generator — Public Community Studio</h3>
-      <p class="video-studio-note">यह Hugging Face पर चलने वाला सार्वजनिक Community Studio है, Mera Music AI का अपना सर्वर नहीं। यह साझा मुफ्त GPU पर निर्भर है; कतार, दैनिक सीमा या सेवा बंद होने के कारण कभी-कभी वीडियो नहीं बन पाएगा। आपकी अपलोड की गई ऑडियो फ़ाइल बाहरी सेवा को भेजी जाएगी—निजी या संवेदनशील ऑडियो यहाँ अपलोड न करें।</p>
-      <div class="video-studio-actions">
-        <a class="btn btn-main" href="https://huggingface.co/spaces/techfreakworm/LTX2.3-Studio" target="_blank" rel="noopener noreferrer">↗ पूरा DJ Video Studio खोलें</a>
+      <h3>🎬 DJ Music Video Maker — आपके लैपटॉप पर</h3>
+      <p class="video-studio-note">यह नया Local Video Maker आपके Chrome ब्राउज़र में चलता है। MP3/WAV आपके कंप्यूटर से बाहर नहीं जाता और Hugging Face GPU या Colab की जरूरत नहीं है। यह गाने की Beat पर चलने वाला animated DJ visualizer वीडियो बनाता है—AI से असली इंसान/डांस सीन बनाने वाला जनरेटिव वीडियो नहीं।</p>
+      <div class="local-video-maker" style="display:grid;gap:14px;padding:16px;border:1px solid rgba(255,255,255,.16);border-radius:16px;background:rgba(8,12,30,.35);">
+        <label for="localVideoAudio">अपना MP3 / WAV गाना चुनें</label>
+        <input id="localVideoAudio" type="file" accept="audio/*">
+        <label for="localVideoTitle">वीडियो पर दिखने वाला नाम</label>
+        <input id="localVideoTitle" type="text" maxlength="80" value="Mera Music AI DJ Mix" placeholder="गाने का नाम लिखें">
+        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px;">
+          <div><label for="localVideoStyle">वीडियो स्टाइल</label><select id="localVideoStyle"><option value="neon">Neon DJ Stage</option><option value="devotional">भक्ति DJ</option><option value="desi">Desi Haryanvi</option><option value="wave">Music Wave</option></select></div>
+          <div><label for="localVideoFormat">वीडियो आकार</label><select id="localVideoFormat"><option value="landscape">YouTube 16:9</option><option value="portrait">Shorts / Reels 9:16</option><option value="square">Square 1:1</option></select></div>
+        </div>
+        <audio id="localVideoPlayer" controls preload="metadata" style="width:100%;"></audio>
+        <canvas id="localVideoCanvas" width="640" height="360" style="width:100%;max-width:760px;aspect-ratio:16/9;background:#080b20;border-radius:12px;"></canvas>
+        <div style="display:flex;flex-wrap:wrap;gap:10px;">
+          <button class="btn btn-secondary" type="button" id="localVideoPreview">▶ Preview चलाएँ</button>
+          <button class="btn btn-main" type="button" id="localVideoRecord">● वीडियो रिकॉर्ड करें</button>
+          <button class="btn btn-secondary" type="button" id="localVideoStop" disabled>■ रिकॉर्डिंग रोकें</button>
+        </div>
+        <p id="localVideoStatus" class="notice" aria-live="polite">पहले अपना गाना चुनें। फिर Preview या वीडियो रिकॉर्ड करें दबाएँ।</p>
+        <a id="localVideoDownload" class="btn btn-main" hidden download="mera-music-ai-dj-video.webm">⬇ वीडियो डाउनलोड करें (WebM)</a>
       </div>
-      <label for="djVideoPrompt">DJ वीडियो का दृश्य निर्देश (Prompt)</label>
-      <textarea id="djVideoPrompt" class="dj-video-prompt">Energetic Indian DJ music video, live stage performance, powerful subwoofer speaker walls, synchronized laser lights, smoke jets, colorful LED panels, confident dancers performing coordinated Haryanvi and Punjabi-inspired dance moves, dynamic camera tracking, realistic cinematic movement, festive crowd, vibrant gold, purple and magenta lighting, professional music video, continuous natural motion.</textarea>
-      <div class="dj-prompt-presets">
-        <button class="btn btn-secondary" type="button" data-dj-prompt="Energetic Haryanvi desi DJ stage video, traditional dancers in colorful Haryanvi outfits, dhol and nagada performance, giant speakers, synchronized laser lights, smoke effects, energetic coordinated dance, realistic cinematic camera movement.">हरियाणवी DJ</button>
-        <button class="btn btn-secondary" type="button" data-dj-prompt="High-energy Punjabi Bhangra DJ music video, dancers in vibrant Punjabi traditional outfits, dhol performance, LED stage, bass drops, crowd cheering, synchronized colorful lights, cinematic moving camera, realistic fluid dance motion.">Punjabi DJ</button>
-        <button class="btn btn-secondary" type="button" data-dj-prompt="Devotional Indian DJ bhajan video, joyful devotees dancing respectfully in a festive temple courtyard, glowing diyas, saffron flags, devotional stage with dhol and electronic music lights, uplifting atmosphere, cinematic camera movement.">भक्ति DJ</button>
-        <button class="btn btn-secondary" type="button" id="copyDjVideoPrompt">📋 Prompt कॉपी करें</button>
+      <p class="notice">ध्यान दें: Lenovo T410 पर हल्का 640×360 वीडियो रिकॉर्ड होगा। रिकॉर्डिंग गाने की वास्तविक अवधि तक चलेगी; पूरा होने पर डाउनलोड लिंक मिलेगा। MP4 चाहिए तो WebM को बाद में वीडियो कन्वर्टर में बदल सकते हैं।</p>
+      <div class="video-studio-actions" style="margin-top:12px;">
+        <a class="btn btn-secondary" href="https://huggingface.co/spaces/techfreakworm/LTX2.3-Studio" target="_blank" rel="noopener noreferrer">बाहरी Generative AI Video Studio (GPU सीमा लागू)</a>
       </div>
-      <p class="notice">ऊपर अपना DJ MP3/WAV डाउनलोड करके इस बाहरी Studio में Audio → Video विकल्प से मैन्युअली अपलोड करें। Prompt कॉपी करके वहाँ डालें। पहले 4–6 सेकंड के छोटे क्लिप टेस्ट करें; पूरे गाने के लिए कई क्लिप जोड़ने पड़ सकते हैं। इस संस्करण में वेबसाइट और बाहरी AI Studio के बीच अपने-आप ऑडियो ट्रांसफर नहीं होता।</p>
-      <iframe
-        class="video-studio-frame dj-video-frame"
-        src="https://techfreakworm-ltx2-3-studio.hf.space/"
-        title="Mera Music AI - DJ Audio to Video Studio"
-        loading="lazy"
-        referrerpolicy="strict-origin-when-cross-origin"
-        allow="autoplay; clipboard-write; fullscreen"
-        allowfullscreen>
-      </iframe>
-      <p class="notice">यदि यह Studio पेज के अंदर न खुले तो ऊपर वाला बटन दबाएँ। यह मुफ्त सार्वजनिक Community Space है—कतार, GPU सीमा या उपलब्धता बदल सकती है। गाना तीसरी पार्टी की सेवा को भेजा जाएगा; निजी या अधिकार-विहीन ऑडियो अपलोड न करें। MP4 बनाना और डाउनलोड करना बाहरी Studio नियंत्रित करता है।</p>
     </div>
   </section>
 </main>
@@ -1566,6 +1567,145 @@ async function submitDjTask(options) {
      this.textContent = copied ? "✅ Prompt कॉपी हो गया" : "Prompt चुनकर कॉपी करें";
    }
  });
+
+
+/* Local audio-reactive DJ video maker: browser-only, no cloud GPU. */
+(() => {
+  const fileInput = document.getElementById("localVideoAudio");
+  const player = document.getElementById("localVideoPlayer");
+  const canvas = document.getElementById("localVideoCanvas");
+  const titleInput = document.getElementById("localVideoTitle");
+  const styleInput = document.getElementById("localVideoStyle");
+  const formatInput = document.getElementById("localVideoFormat");
+  const status = document.getElementById("localVideoStatus");
+  const previewBtn = document.getElementById("localVideoPreview");
+  const recordBtn = document.getElementById("localVideoRecord");
+  const stopBtn = document.getElementById("localVideoStop");
+  const download = document.getElementById("localVideoDownload");
+  if (!fileInput || !player || !canvas) return;
+  const ctx = canvas.getContext("2d");
+  let audioContext = null, analyser = null, mediaDestination = null, sourceNode = null;
+  let recorder = null, chunks = [], animationId = 0, objectUrl = null, outputUrl = null;
+  const bars = new Uint8Array(128);
+  function setStatus(message) { status.textContent = message; }
+  function setCanvasSize() {
+    const format = formatInput.value;
+    canvas.width = format === "portrait" ? 360 : format === "square" ? 480 : 640;
+    canvas.height = format === "portrait" ? 640 : format === "square" ? 480 : 360;
+    canvas.style.aspectRatio = canvas.width + "/" + canvas.height;
+    drawFrame();
+  }
+  function drawFrame() {
+    const w = canvas.width, h = canvas.height;
+    const style = styleInput.value;
+    const t = performance.now() / 1000;
+    if (analyser) analyser.getByteFrequencyData(bars); else bars.fill(0);
+    let bass = 0;
+    for (let i = 0; i < 14; i++) bass += bars[i];
+    bass = bass / (14 * 255);
+    const gradient = ctx.createLinearGradient(0, 0, w, h);
+    if (style === "devotional") { gradient.addColorStop(0, "#25123f"); gradient.addColorStop(1, "#9a4b16"); }
+    else if (style === "desi") { gradient.addColorStop(0, "#35102d"); gradient.addColorStop(1, "#a83b18"); }
+    else if (style === "wave") { gradient.addColorStop(0, "#071b36"); gradient.addColorStop(1, "#123d57"); }
+    else { gradient.addColorStop(0, "#080b28"); gradient.addColorStop(1, "#32105a"); }
+    ctx.fillStyle = gradient; ctx.fillRect(0, 0, w, h);
+    ctx.save();
+    ctx.globalAlpha = .22;
+    for (let i = 0; i < 24; i++) {
+      const x = (i * 97 + (t * (12 + i % 5))) % w;
+      const y = (i * 53 + Math.sin(t + i) * 24 + h) % h;
+      ctx.fillStyle = i % 2 ? "#ffcf70" : "#62e8ff";
+      ctx.beginPath(); ctx.arc(x, y, 1.5 + bass * 3, 0, Math.PI * 2); ctx.fill();
+    }
+    ctx.restore();
+    const cx = w / 2, cy = h * .53, radius = Math.min(w, h) * (.16 + bass * .035);
+    ctx.lineWidth = Math.max(2, h * .008);
+    ctx.strokeStyle = style === "devotional" ? "#ffd36b" : "#7af4ff";
+    ctx.shadowColor = ctx.strokeStyle; ctx.shadowBlur = 12 + bass * 22;
+    ctx.beginPath(); ctx.arc(cx, cy, radius, 0, Math.PI * 2); ctx.stroke(); ctx.shadowBlur = 0;
+    const count = 64, maxBar = h * .20;
+    for (let i = 0; i < count; i++) {
+      const value = bars[i * 2] / 255;
+      const angle = (i / count) * Math.PI * 2;
+      const inner = radius + 9, outer = inner + 5 + value * maxBar;
+      ctx.strokeStyle = i % 3 === 0 ? "#ffd36b" : style === "desi" ? "#ff8c5b" : "#71eaff";
+      ctx.lineWidth = Math.max(2, w / 300);
+      ctx.beginPath();
+      ctx.moveTo(cx + Math.cos(angle) * inner, cy + Math.sin(angle) * inner);
+      ctx.lineTo(cx + Math.cos(angle) * outer, cy + Math.sin(angle) * outer);
+      ctx.stroke();
+    }
+    const title = (titleInput.value || "Mera Music AI").slice(0, 80);
+    ctx.textAlign = "center"; ctx.fillStyle = "#fff4d8";
+    ctx.font = "bold " + Math.max(18, Math.round(h * .065)) + "px Arial";
+    ctx.shadowColor = "#000"; ctx.shadowBlur = 8;
+    ctx.fillText(title, cx, h * .14, w * .88);
+    ctx.shadowBlur = 0;
+    ctx.font = Math.max(12, Math.round(h * .033)) + "px Arial";
+    ctx.fillStyle = "#d5eaff";
+    ctx.fillText("MERA MUSIC AI  •  DJ VIDEO", cx, h * .91);
+    if (player.duration && Number.isFinite(player.duration)) {
+      const progress = player.currentTime / player.duration;
+      ctx.fillStyle = "rgba(255,255,255,.25)"; ctx.fillRect(w * .08, h * .96, w * .84, 3);
+      ctx.fillStyle = "#ffd36b"; ctx.fillRect(w * .08, h * .96, w * .84 * progress, 3);
+    }
+  }
+  function animate() { drawFrame(); animationId = requestAnimationFrame(animate); }
+  function setupAudio() {
+    if (audioContext) return;
+    const AudioCtx = window.AudioContext || window.webkitAudioContext;
+    if (!AudioCtx || !window.MediaRecorder || !canvas.captureStream) throw new Error("इस Chrome ब्राउज़र में वीडियो रिकॉर्डिंग उपलब्ध नहीं है।");
+    audioContext = new AudioCtx();
+    sourceNode = audioContext.createMediaElementSource(player);
+    analyser = audioContext.createAnalyser(); analyser.fftSize = 256; analyser.smoothingTimeConstant = .82;
+    mediaDestination = audioContext.createMediaStreamDestination();
+    sourceNode.connect(analyser); analyser.connect(audioContext.destination); analyser.connect(mediaDestination);
+  }
+  fileInput.addEventListener("change", () => {
+    const file = fileInput.files && fileInput.files[0];
+    if (!file) return;
+    if (objectUrl) URL.revokeObjectURL(objectUrl);
+    objectUrl = URL.createObjectURL(file); player.src = objectUrl; player.load();
+    if (outputUrl) { URL.revokeObjectURL(outputUrl); outputUrl = null; }
+    download.hidden = true;
+    setStatus("गाना लोड हो गया: " + file.name + " — Preview चलाकर देख सकते हैं।");
+  });
+  formatInput.addEventListener("change", setCanvasSize);
+  styleInput.addEventListener("change", drawFrame);
+  titleInput.addEventListener("input", drawFrame);
+  previewBtn.addEventListener("click", async () => {
+    if (!player.src) { setStatus("पहले MP3/WAV गाना चुनें।"); return; }
+    try { setupAudio(); await audioContext.resume(); await player.play(); cancelAnimationFrame(animationId); animate(); setStatus("Preview चल रहा है।"); }
+    catch (e) { setStatus(e.message || "Audio शुरू नहीं हो पाया।"); }
+  });
+  recordBtn.addEventListener("click", async () => {
+    if (!player.src) { setStatus("पहले MP3/WAV गाना चुनें।"); return; }
+    try {
+      setupAudio(); await audioContext.resume(); player.pause(); player.currentTime = 0;
+      const canvasStream = canvas.captureStream(24);
+      const stream = new MediaStream([...canvasStream.getVideoTracks(), ...mediaDestination.stream.getAudioTracks()]);
+      const mime = MediaRecorder.isTypeSupported("video/webm;codecs=vp8,opus") ? "video/webm;codecs=vp8,opus" : "video/webm";
+      recorder = new MediaRecorder(stream, { mimeType: mime, videoBitsPerSecond: 1200000 });
+      chunks = [];
+      recorder.ondataavailable = e => { if (e.data && e.data.size) chunks.push(e.data); };
+      recorder.onstop = () => {
+        const blob = new Blob(chunks, { type: "video/webm" });
+        if (outputUrl) URL.revokeObjectURL(outputUrl);
+        outputUrl = URL.createObjectURL(blob);
+        download.href = outputUrl; download.download = ((titleInput.value || "mera-music-ai").trim().replace(/[^a-z0-9-_]+/gi, "-").slice(0,50) || "mera-music-ai") + ".webm";
+        download.hidden = false; stopBtn.disabled = true; recordBtn.disabled = false;
+        canvasStream.getTracks().forEach(t => t.stop());
+        setStatus("वीडियो तैयार है (" + (blob.size / 1048576).toFixed(1) + " MB)। डाउनलोड बटन दबाएँ।");
+      };
+      recorder.start(1000); recordBtn.disabled = true; stopBtn.disabled = false;
+      await player.play(); cancelAnimationFrame(animationId); animate();
+      setStatus("रिकॉर्डिंग चल रही है। गाना पूरा होने पर अपने-आप रुकेगी।");
+      player.onended = () => { if (recorder && recorder.state !== "inactive") recorder.stop(); cancelAnimationFrame(animationId); };
+    } catch (e) { setStatus(e.message || "रिकॉर्डिंग शुरू नहीं हो सकी। Chrome में कोशिश करें।"); recordBtn.disabled = false; stopBtn.disabled = true; }
+  });
+  stopBtn.addEventListener("click", () => { if (recorder && recorder.state !== "inactive") recorder.stop(); player.pause(); cancelAnimationFrame(animationId); });
+  setCanvasSize(); drawFrame();
+})();
 
 </script>
 </body>
