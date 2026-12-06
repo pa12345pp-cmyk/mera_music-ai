@@ -4,7 +4,8 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#100d22">
-<meta name="description" content="Mera Music AI - अपने विचारों से हिंदी भजन, भक्ति गीत और नए गीतों के बोल तैयार करें।">
+<link rel="icon" href="assets/mera-music-ai-logo.webp" type="image/webp">
+<meta name="description" content="Mera Music AI - हिंदी गीत, संगीत और AI वीडियो स्टूडियो।">
 <title>Mera Music AI | आपका अपना संगीत स्टूडियो</title>
 
 <style>
@@ -46,8 +47,29 @@ header {
   gap: 15px;
   flex-wrap: wrap;
 }
-.logo { font-size: 21px; font-weight: 800; }
-.logo span { color: var(--gold); }
+.brand-lockup { display:flex; align-items:center; gap:11px; min-width:0; }
+.brand-lockup img { width:58px; height:58px; object-fit:contain; border-radius:50%; filter: drop-shadow(0 0 9px rgba(255,190,50,.28)); }
+.brand-copy { display:flex; flex-direction:column; line-height:1.1; }
+.logo { font-size:21px; font-weight:800; letter-spacing:.2px; }
+.logo span { color:var(--gold); }
+.brand-copy small { color:var(--muted); font-size:10px; margin-top:5px; letter-spacing:.3px; }
+.hero-logo { display:block; width:150px; height:150px; object-fit:contain; margin:0 auto 12px; filter:drop-shadow(0 0 18px rgba(255,190,50,.24)); }
+.dj-grid { display:grid; grid-template-columns:1fr 1fr; gap:18px; align-items:start; }
+.dj-card { min-width:0; padding:20px; border:1px solid var(--border); border-radius:18px; background:linear-gradient(145deg,rgba(36,30,64,.98),rgba(15,12,30,.98)); box-shadow:0 15px 38px rgba(0,0,0,.18); }
+.dj-card h3 { color:var(--gold); margin:0 0 7px; font-size:19px; }
+.dj-card .sub { margin-bottom:14px; }
+.dj-badge { display:inline-flex; align-items:center; gap:6px; padding:5px 10px; border-radius:30px; background:rgba(237,141,255,.1); border:1px solid rgba(237,141,255,.28); color:#f3c8ff; font-size:12px; margin-bottom:10px; }
+.dj-card input[type="file"] { padding:10px; }
+.dj-card input[type="range"] { padding:0; accent-color:var(--gold); }
+.dj-output { margin-top:14px; padding:13px; border:1px solid var(--border); border-radius:13px; background:#100d22; }
+.dj-output audio { margin-top:7px; }
+.dj-output a { display:inline-block; margin-top:10px; }
+.dj-video-prompt { min-height:118px; }
+.dj-prompt-presets { display:flex; flex-wrap:wrap; gap:8px; margin-top:12px; }
+.dj-prompt-presets .btn { padding:9px 12px; font-size:13px; }
+.dj-video-frame { width:100%; height:860px; border:1px solid var(--border); border-radius:14px; background:#100d22; }
+@media (max-width:760px) { .dj-grid { grid-template-columns:1fr; } .brand-lockup img { width:49px; height:49px; } .logo { font-size:18px; } .hero-logo { width:128px; height:128px; } }
+@media (max-width:430px) { .brand-copy small { font-size:9px; } .dj-video-frame { height:900px; } }
 .nav a {
   color: var(--muted);
   text-decoration: none;
@@ -196,6 +218,36 @@ input::placeholder, textarea::placeholder { color: #9389ac; }
   border-radius: 14px;
 }
 .audio-item h3 { margin: 0 0 8px; font-size: 16px; }
+.video-studio-panel {
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: 18px;
+  padding: 20px;
+}
+.video-studio-frame {
+  width: 100%;
+  height: 900px;
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  background: #100d22;
+}
+.video-studio-actions {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin: 14px 0;
+}
+.video-studio-note {
+  padding: 12px 14px;
+  border-left: 3px solid var(--gold);
+  border-radius: 8px;
+  background: rgba(255,203,112,.08);
+  color: var(--muted);
+  font-size: 14px;
+}
+@media (max-width: 700px) {
+  .video-studio-frame { height: 920px; }
+}
 audio { width: 100%; max-width: 100%; margin-top: 5px; }
 .status {
   color: var(--green);
@@ -226,9 +278,17 @@ footer {
 <body>
 <header>
   <div class="wrap nav">
-    <div class="logo">🎵 Mera <span>Music AI</span></div>
+    <div class="brand-lockup">
+      <img src="assets/mera-music-ai-logo.webp" alt="Mera Music AI लोगो" width="58" height="58">
+      <div class="brand-copy">
+        <div class="logo">Mera <span>Music AI</span></div>
+        <small>Create • Compose • Sing • Bhajan • DJ • Video</small>
+      </div>
+    </div>
     <nav aria-label="मुख्य नेविगेशन">
       <a href="#studio">गीत स्टूडियो</a>
+      <a href="#dj-music-studio">DJ Music</a>
+      <a href="#dj-video-studio">DJ वीडियो</a>
       <a href="#music">मेरे गाने</a>
     </nav>
   </div>
@@ -236,6 +296,7 @@ footer {
 
 <main>
   <section class="hero wrap">
+    <img class="hero-logo" src="assets/mera-music-ai-logo.webp" alt="Mera Music AI — फाइनल ब्रांड लोगो" width="150" height="150">
     <span class="pill">✨ आपका अपना संगीत स्टूडियो</span>
     <h1>दिल की बात को बनाइए<br><span>गीत के अंदाज़ में</span></h1>
     <p>अपना विचार लिखिए, भाषा और गीत का प्रकार चुनिए और गीत के बोल तैयार कीजिए। अपने पसंदीदा भक्ति गीतों को भी यहाँ सुनिए।</p>
@@ -510,6 +571,135 @@ footer {
     </aside>
   </div>
 
+  <section class="wrap section" id="dj-music-studio">
+    <div class="section-head">
+      <span class="small-title">🎧 DJ MUSIC STUDIO</span>
+      <h2>नया DJ गाना बनाएँ या अपना गाना Remix करें</h2>
+      <p class="sub">Haryanvi, Punjabi, Bollywood, Desi, Club और Devotional DJ स्टाइल चुनें। जनरेशन के लिए Colab ACE-Step API चालू होना जरूरी है।</p>
+    </div>
+    <div class="dj-grid">
+      <div class="dj-card">
+        <span class="dj-badge">✨ CREATE NEW</span>
+        <h3>नया DJ Music बनाएँ</h3>
+        <p class="sub">नया विषय और बोल देकर अपना DJ ट्रैक तैयार करें। बोल खाली रखने पर Instrumental ट्रैक माँगा जाएगा।</p>
+        <form id="djNewForm">
+          <label for="djNewTopic">गाने का विषय / नाम</label>
+          <input id="djNewTopic" maxlength="180" required placeholder="उदाहरण: म्हारे गाँव की DJ धमाल">
+          <label for="djNewLyrics">गाने के बोल (वैकल्पिक)</label>
+          <textarea id="djNewLyrics" rows="5" maxlength="5000" placeholder="अपने पूरे बोल यहाँ लिखें। खाली छोड़ने पर Instrumental DJ Music बनेगा।"></textarea>
+          <div class="two">
+            <div>
+              <label for="djNewStyle">DJ स्टाइल</label>
+              <select id="djNewStyle">
+                <option value="haryanvi">हरियाणवी Desi DJ</option>
+                <option value="punjabi">Punjabi Bhangra DJ</option>
+                <option value="bollywood">Bollywood DJ</option>
+                <option value="desi">Desi DJ Mix</option>
+                <option value="club">EDM / Club DJ</option>
+                <option value="devotional">Devotional DJ Bhajan</option>
+                <option value="folk">Folk Dhol DJ</option>
+              </select>
+            </div>
+            <div>
+              <label for="djNewVoice">आवाज़ का निर्देश</label>
+              <select id="djNewVoice">
+                <option value="male">पुरुष आवाज़</option>
+                <option value="female">महिला आवाज़</option>
+                <option value="duet">पुरुष + महिला Duet</option>
+                <option value="instrumental">केवल Instrumental</option>
+              </select>
+            </div>
+          </div>
+          <div class="two">
+            <div>
+              <label for="djNewBpm">DJ Beat (BPM)</label>
+              <select id="djNewBpm">
+                <option value="100">100 — हल्की Desi Beat</option>
+                <option value="110">110 — Folk Dance</option>
+                <option value="120">120 — Dance</option>
+                <option value="128" selected>128 — Club Standard</option>
+                <option value="135">135 — तेज़ DJ</option>
+                <option value="145">145 — High Energy</option>
+                <option value="150">150 — Festival</option>
+              </select>
+            </div>
+            <div>
+              <label for="djNewDuration">ट्रैक की लंबाई</label>
+              <select id="djNewDuration">
+                <option value="30">30 सेकंड — पहला टेस्ट</option>
+                <option value="60" selected>1 मिनट</option>
+                <option value="120">2 मिनट</option>
+                <option value="180">3 मिनट</option>
+              </select>
+            </div>
+          </div>
+          <label for="djNewLanguage">गीत की भाषा</label>
+          <select id="djNewLanguage">
+            <option value="Hindi">हिंदी</option>
+            <option value="Haryanvi">हरियाणवी</option>
+            <option value="Punjabi">पंजाबी</option>
+            <option value="Kannada">कन्नड़</option>
+            <option value="English">English</option>
+          </select>
+          <div class="actions">
+            <button class="btn btn-main" type="submit" id="djNewGenerateBtn">🎵 नया DJ गाना बनाएँ</button>
+          </div>
+        </form>
+        <div class="status" id="djNewStatus" role="status" aria-live="polite"></div>
+        <div class="dj-output" id="djNewOutput" hidden>
+          <strong>आपका नया DJ ट्रैक</strong>
+          <audio id="djNewAudio" controls preload="none"></audio>
+          <a id="djNewDownload" class="btn btn-secondary" download="mera-music-ai-dj-track.mp3">⬇️ DJ ट्रैक डाउनलोड करें</a>
+        </div>
+      </div>
+
+      <div class="dj-card">
+        <span class="dj-badge">♻️ REMIX YOUR SONG</span>
+        <h3>अपना गाना DJ Remix करें</h3>
+        <p class="sub">MP3/WAV अपलोड करें। ACE-Step के Cover मोड से नई शैली और वाद्य-संगीत के साथ Remix का अनुरोध जाएगा।</p>
+        <form id="djRemixForm">
+          <label for="djRemixFile">अपना गाना चुनें (MP3 / WAV / FLAC)</label>
+          <input id="djRemixFile" type="file" accept=".mp3,.wav,.flac,.m4a,.ogg,audio/*" required>
+          <label for="djRemixStyle">किस तरह का DJ Remix चाहिए?</label>
+          <select id="djRemixStyle">
+            <option value="haryanvi">हरियाणवी Desi DJ</option>
+            <option value="punjabi">Punjabi Bhangra DJ</option>
+            <option value="bollywood">Bollywood DJ</option>
+            <option value="desi">Desi DJ Mix</option>
+            <option value="club">EDM / Club DJ</option>
+            <option value="devotional">Devotional DJ Bhajan</option>
+            <option value="folk">Folk Dhol DJ</option>
+          </select>
+          <label for="djRemixBpm">Remix की Beat (BPM)</label>
+          <select id="djRemixBpm">
+            <option value="100">100 — हल्की Desi Beat</option>
+            <option value="110">110 — Folk Dance</option>
+            <option value="120">120 — Dance</option>
+            <option value="128" selected>128 — Club Standard</option>
+            <option value="135">135 — तेज़ DJ</option>
+            <option value="145">145 — High Energy</option>
+            <option value="150">150 — Festival</option>
+          </select>
+          <label for="djRemixStrength">मूल गाने को कितना बचाना है: <strong id="djRemixStrengthValue">0.75</strong></label>
+          <input id="djRemixStrength" type="range" min="0.1" max="1" step="0.05" value="0.75">
+          <p class="notice">ज्यादा मान (0.8–1.0) मूल melody/structure को ज्यादा बचाने की कोशिश करता है; कम मान (0.3–0.5) ज्यादा बदलाव की अनुमति देता है। मॉडल का परिणाम बदल सकता है।</p>
+          <label for="djRemixInstruction">Remix में क्या चाहिए? (वैकल्पिक)</label>
+          <textarea id="djRemixInstruction" rows="3" maxlength="600" placeholder="उदाहरण: भारी bass, साफ़ kick, तेज़ dhol और दमदार beat drop"></textarea>
+          <div class="actions">
+            <button class="btn btn-main" type="submit" id="djRemixGenerateBtn">♻️ DJ Remix बनाएँ</button>
+          </div>
+        </form>
+        <div class="status" id="djRemixStatus" role="status" aria-live="polite"></div>
+        <div class="dj-output" id="djRemixOutput" hidden>
+          <strong>आपका DJ Remix</strong>
+          <audio id="djRemixAudio" controls preload="none"></audio>
+          <a id="djRemixDownload" class="btn btn-secondary" download="mera-music-ai-dj-remix.mp3">⬇️ Remix डाउनलोड करें</a>
+        </div>
+      </div>
+    </div>
+    <p class="notice">DJ Music सुविधा मौजूदा ACE-Step API को उपयोग करती है। पहली बार 30–60 सेकंड से टेस्ट करें। Remix का अनुरोध आपके Colab मॉडल के वर्ज़न और GPU क्षमता पर निर्भर है; किसी भी गाने के अधिकार आपके पास होने चाहिए।</p>
+  </section>
+
   <section class="wrap section" id="music">
     <div class="section-head">
       <span class="small-title">🎶 YOUR MUSIC LIBRARY</span>
@@ -541,6 +731,40 @@ footer {
       </audio>
     </div>
     <p class="notice">यदि कोई गाना नहीं चलता, तो जाँचें कि उसकी फ़ाइल GitHub में इसी नाम से मौजूद है।</p>
+  </section>
+
+  <section class="wrap section" id="dj-video-studio">
+    <div class="section-head">
+      <span class="small-title">🎬 DJ MUSIC VIDEO STUDIO</span>
+      <h2>🎥 अपने DJ गाने का Music Video बनाएँ</h2>
+      <p class="sub">ऊपर बनाया गया DJ ट्रैक डाउनलोड करें, फिर यहाँ Audio → Video मोड में अपलोड करके DJ Stage, Dance, Lights और कलाकारों वाले दृश्य बनाएँ।</p>
+    </div>
+    <div class="video-studio-panel">
+      <h3>DJ Video Generator — Public Community Studio</h3>
+      <p class="video-studio-note">यह Hugging Face पर चलने वाला सार्वजनिक Community Studio है, Mera Music AI का अपना सर्वर नहीं। यह साझा मुफ्त GPU पर निर्भर है; कतार, दैनिक सीमा या सेवा बंद होने के कारण कभी-कभी वीडियो नहीं बन पाएगा। आपकी अपलोड की गई ऑडियो फ़ाइल बाहरी सेवा को भेजी जाएगी—निजी या संवेदनशील ऑडियो यहाँ अपलोड न करें।</p>
+      <div class="video-studio-actions">
+        <a class="btn btn-main" href="https://huggingface.co/spaces/techfreakworm/LTX2.3-Studio" target="_blank" rel="noopener noreferrer">↗ पूरा DJ Video Studio खोलें</a>
+      </div>
+      <label for="djVideoPrompt">DJ वीडियो का दृश्य निर्देश (Prompt)</label>
+      <textarea id="djVideoPrompt" class="dj-video-prompt">Energetic Indian DJ music video, live stage performance, powerful subwoofer speaker walls, synchronized laser lights, smoke jets, colorful LED panels, confident dancers performing coordinated Haryanvi and Punjabi-inspired dance moves, dynamic camera tracking, realistic cinematic movement, festive crowd, vibrant gold, purple and magenta lighting, professional music video, continuous natural motion.</textarea>
+      <div class="dj-prompt-presets">
+        <button class="btn btn-secondary" type="button" data-dj-prompt="Energetic Haryanvi desi DJ stage video, traditional dancers in colorful Haryanvi outfits, dhol and nagada performance, giant speakers, synchronized laser lights, smoke effects, energetic coordinated dance, realistic cinematic camera movement.">हरियाणवी DJ</button>
+        <button class="btn btn-secondary" type="button" data-dj-prompt="High-energy Punjabi Bhangra DJ music video, dancers in vibrant Punjabi traditional outfits, dhol performance, LED stage, bass drops, crowd cheering, synchronized colorful lights, cinematic moving camera, realistic fluid dance motion.">Punjabi DJ</button>
+        <button class="btn btn-secondary" type="button" data-dj-prompt="Devotional Indian DJ bhajan video, joyful devotees dancing respectfully in a festive temple courtyard, glowing diyas, saffron flags, devotional stage with dhol and electronic music lights, uplifting atmosphere, cinematic camera movement.">भक्ति DJ</button>
+        <button class="btn btn-secondary" type="button" id="copyDjVideoPrompt">📋 Prompt कॉपी करें</button>
+      </div>
+      <p class="notice">ऊपर अपना DJ MP3/WAV डाउनलोड करके इस बाहरी Studio में Audio → Video विकल्प से मैन्युअली अपलोड करें। Prompt कॉपी करके वहाँ डालें। पहले 4–6 सेकंड के छोटे क्लिप टेस्ट करें; पूरे गाने के लिए कई क्लिप जोड़ने पड़ सकते हैं। इस संस्करण में वेबसाइट और बाहरी AI Studio के बीच अपने-आप ऑडियो ट्रांसफर नहीं होता।</p>
+      <iframe
+        class="video-studio-frame dj-video-frame"
+        src="https://techfreakworm-ltx2-3-studio.hf.space/"
+        title="Mera Music AI - DJ Audio to Video Studio"
+        loading="lazy"
+        referrerpolicy="strict-origin-when-cross-origin"
+        allow="autoplay; clipboard-write; fullscreen"
+        allowfullscreen>
+      </iframe>
+      <p class="notice">यदि यह Studio पेज के अंदर न खुले तो ऊपर वाला बटन दबाएँ। यह मुफ्त सार्वजनिक Community Space है—कतार, GPU सीमा या उपलब्धता बदल सकती है। गाना तीसरी पार्टी की सेवा को भेजा जाएगा; निजी या अधिकार-विहीन ऑडियो अपलोड न करें। MP4 बनाना और डाउनलोड करना बाहरी Studio नियंत्रित करता है।</p>
+    </div>
   </section>
 </main>
 
@@ -1147,6 +1371,201 @@ document.getElementById("generateAudioBtn").addEventListener("click", async () =
     button.disabled = false;
   }
 });
+
+
+ // DJ Music Studio — uses the same ACE-Step API connection as the existing song studio.
+ const djStyleText = {
+   haryanvi:"Haryanvi desi DJ dance track, energetic dholak and nagada, folk hook, punchy kick, deep clean bass, bright synth stabs, festival build-up and strong beat drops",
+   punjabi:"Punjabi Bhangra DJ dance track, dhol, tumbi-inspired hooks, energetic percussion, punchy kick, deep clean bass, bright synths and festival beat drops",
+   bollywood:"Bollywood dance DJ track, cinematic strings, Indian percussion, dhol, punchy electronic kick, deep bass, catchy synth hook and polished dance arrangement",
+   desi:"Desi Indian DJ remix, dholak, nagada, claps, punchy kick, thick clean bass, energetic synth layers and festive dance groove",
+   club:"EDM club dance track, four-on-the-floor kick, sidechain synth bass, rising build-up, crisp percussion, wide synth lead and powerful drops",
+   devotional:"Devotional DJ bhajan arrangement, respectful uplifting mood, dhol, nagada, manjira, harmonium phrases, clean electronic bass and celebratory rhythmic drops",
+   folk:"Indian folk DJ fusion, dholak, dhol, nagada, harmonium and folk melodic phrases blended with electronic dance drums and bass"
+ };
+ const djVoiceText = {
+   male:"male lead vocal",
+   female:"female lead vocal",
+   duet:"male and female duet vocal",
+   instrumental:"instrumental only, no singing and no vocal chops"
+ };
+ const djLanguageCode = {Hindi:"hi",Haryanvi:"hi",Punjabi:"pa",Kannada:"kn",English:"en"};
+
+ function unwrapDjTaskResult(data) {
+   const item = Array.isArray(data) ? data[0]
+     : (Array.isArray(data && data.task_results) ? data.task_results[0]
+       : (data && data.task_result ? data.task_result : data));
+   if (item && Number(item.status) === 2) {
+     const detail = item.error || item.message || item.status_message || "";
+     throw new Error("ACE-Step Remix/Generation विफल" + (detail ? ": " + (typeof detail === "string" ? detail : JSON.stringify(detail)) : ""));
+   }
+   if (item && Number(item.status) === 1) {
+     let result = item.result;
+     if (typeof result === "string") result = JSON.parse(result);
+     const song = Array.isArray(result) ? result[0] : result;
+     if (!song || !song.file) throw new Error("AI ने task पूरा किया, लेकिन ऑडियो फ़ाइल का लिंक नहीं मिला।");
+     return song;
+   }
+   return null;
+ }
+
+ function readDjAudioDuration(file) {
+  return new Promise(function(resolve, reject) {
+    const objectUrl = URL.createObjectURL(file);
+    const probe = new Audio();
+    probe.preload = "metadata";
+    probe.onloadedmetadata = function() {
+      const seconds = probe.duration;
+      URL.revokeObjectURL(objectUrl);
+      if (!Number.isFinite(seconds) || seconds <= 0) {
+        reject(new Error("इस ऑडियो की अवधि पढ़ी नहीं जा सकी। MP3 या WAV फ़ाइल फिर चुनें।"));
+      } else resolve(Math.ceil(seconds));
+    };
+    probe.onerror = function() {
+      URL.revokeObjectURL(objectUrl);
+      reject(new Error("ऑडियो फ़ाइल पढ़ी नहीं जा सकी। दूसरी MP3/WAV फ़ाइल आज़माएँ।"));
+    };
+    probe.src = objectUrl;
+  });
+}
+
+async function submitDjTask(options) {
+   const created = await aceRequest("/release_task", options.requestOptions);
+   const taskId = created && created.task_id;
+   if (!taskId) throw new Error("ACE-Step API से task ID नहीं मिली।");
+   options.status.textContent = "⏳ आपका DJ ट्रैक कतार में है/बन रहा है… Colab Runtime चालू रखें।";
+   const started = Date.now();
+   const maxWaitMs = Math.max(15, Math.ceil((options.duration || 90) / 60) * 7) * 60 * 1000;
+   while (Date.now() - started < maxWaitMs) {
+     await new Promise(resolve => setTimeout(resolve, 5000));
+     const queried = await aceRequest("/query_result", {
+       method:"POST",
+       headers:{"Content-Type":"application/json"},
+       body:JSON.stringify({task_id_list:[taskId]})
+     });
+     const song = unwrapDjTaskResult(queried);
+     if (song) {
+       const audioUrl = new URL(song.file, getAceBaseUrl()).href;
+       options.audio.src = audioUrl;
+       options.audio.hidden = false;
+       options.download.href = audioUrl;
+       options.download.hidden = false;
+       options.output.hidden = false;
+       options.status.textContent = "✅ आपका DJ ऑडियो तैयार है। इसे सुनें या डाउनलोड करें।";
+       return;
+     }
+     options.status.textContent = "⏳ DJ Music बन रहा है… कृपया Colab बंद न करें।";
+   }
+   throw new Error("निर्धारित समय में ट्रैक तैयार नहीं हुआ। Colab Runtime, GPU और API status जाँचें।");
+ }
+
+ document.getElementById("djNewForm").addEventListener("submit", async function(event) {
+   event.preventDefault();
+   const button = document.getElementById("djNewGenerateBtn");
+   const status = document.getElementById("djNewStatus");
+   const output = document.getElementById("djNewOutput");
+   const audio = document.getElementById("djNewAudio");
+   const download = document.getElementById("djNewDownload");
+   try {
+     const topic = document.getElementById("djNewTopic").value.trim();
+     if (!topic) throw new Error("पहले DJ गाने का विषय लिखें।");
+     const style = document.getElementById("djNewStyle").value;
+     const voice = document.getElementById("djNewVoice").value;
+     const language = document.getElementById("djNewLanguage").value;
+     const bpm = Number(document.getElementById("djNewBpm").value);
+     const duration = Number(document.getElementById("djNewDuration").value);
+     const typedLyrics = document.getElementById("djNewLyrics").value.trim();
+     const isInstrumental = voice === "instrumental" || !typedLyrics;
+     const lyrics = isInstrumental ? "[Instrumental]" : typedLyrics;
+     const voiceDirection = isInstrumental ? djVoiceText.instrumental : djVoiceText[voice];
+     const prompt = [djStyleText[style], voiceDirection, "topic: " + topic, "language: " + djLanguageCode[language], "tempo " + bpm + " BPM", "clean balanced master, steady rhythm, no clipping"].join("; ").slice(0,512);
+     const payload = {
+       prompt, lyrics, audio_duration:duration, vocal_language:djLanguageCode[language],
+       audio_format:"mp3", inference_steps:8, bpm, time_signature:"4", shift:3.0,
+       thinking:false, model:"acestep-v15-turbo"
+     };
+     button.disabled = true;
+     status.textContent = "🔌 ACE-Step API से संपर्क किया जा रहा है…";
+     audio.pause(); audio.removeAttribute("src"); audio.hidden = true; output.hidden = true; download.hidden = true;
+     await submitDjTask({
+       requestOptions:{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(payload)},
+       duration, status, audio, download, output
+     });
+   } catch (error) {
+     status.textContent = "❌ " + error.message;
+   } finally { button.disabled = false; }
+ });
+
+ const remixStrength = document.getElementById("djRemixStrength");
+ remixStrength.addEventListener("input", function() {
+   document.getElementById("djRemixStrengthValue").textContent = Number(remixStrength.value).toFixed(2);
+ });
+
+ document.getElementById("djRemixForm").addEventListener("submit", async function(event) {
+   event.preventDefault();
+   const button = document.getElementById("djRemixGenerateBtn");
+   const status = document.getElementById("djRemixStatus");
+   const output = document.getElementById("djRemixOutput");
+   const audio = document.getElementById("djRemixAudio");
+   const download = document.getElementById("djRemixDownload");
+   try {
+     const file = document.getElementById("djRemixFile").files[0];
+     if (!file) throw new Error("पहले अपना MP3 या WAV गाना चुनें।");
+     if (file.size > 50 * 1024 * 1024) throw new Error("कृपया 50 MB से छोटी ऑडियो फ़ाइल अपलोड करें।");
+     if (!file.type.startsWith("audio/") && !/\.(mp3|wav|flac|m4a|ogg)$/i.test(file.name)) {
+       throw new Error("कृपया MP3, WAV, FLAC, M4A या OGG ऑडियो फ़ाइल चुनें।");
+     }
+     const style = document.getElementById("djRemixStyle").value;
+     const customInstruction = document.getElementById("djRemixInstruction").value.trim();
+     const strength = Number(remixStrength.value);
+     const bpm = Number(document.getElementById("djRemixBpm").value);
+     status.textContent = "🔎 अपलोड की गई फ़ाइल की अवधि पढ़ी जा रही है…";
+     const duration = await readDjAudioDuration(file);
+     const stylePrompt = djStyleText[style];
+     const instruction = "Create a DJ cover/remix of the uploaded source song. " + stylePrompt +
+       (customInstruction ? ". Extra direction: " + customInstruction : "") +
+       ". Keep the mix clear, rhythmic and distortion-free.";
+     const formData = new FormData();
+     formData.append("src_audio", file, file.name);
+     formData.append("task_type", "cover");
+     formData.append("prompt", stylePrompt);
+     formData.append("instruction", instruction);
+     formData.append("audio_cover_strength", String(strength));
+     formData.append("audio_duration", String(duration));
+     formData.append("bpm", String(bpm));
+     formData.append("audio_format", "mp3");
+     formData.append("inference_steps", "8");
+     formData.append("thinking", "false");
+     formData.append("model", "acestep-v15-turbo");
+     button.disabled = true;
+     status.textContent = "♻️ आपका गाना DJ Cover/Remix के लिए अपलोड हो रहा है…";
+     audio.pause(); audio.removeAttribute("src"); audio.hidden = true; output.hidden = true; download.hidden = true;
+     // Do not set Content-Type manually; the browser adds the multipart boundary.
+     await submitDjTask({
+       requestOptions:{method:"POST",body:formData},
+       duration, status, audio, download, output
+     });
+   } catch (error) {
+     status.textContent = "❌ " + error.message + (String(error.message).toLowerCase().includes("fetch") ? " — Colab/API बंद हो सकती है या API CORS अनुमति नहीं दे रही।" : "");
+   } finally { button.disabled = false; }
+ });
+
+ document.querySelectorAll("[data-dj-prompt]").forEach(function(button) {
+   button.addEventListener("click", function() {
+     document.getElementById("djVideoPrompt").value = button.getAttribute("data-dj-prompt");
+   });
+ });
+ document.getElementById("copyDjVideoPrompt").addEventListener("click", async function() {
+   const box = document.getElementById("djVideoPrompt");
+   try {
+     await navigator.clipboard.writeText(box.value);
+     this.textContent = "✅ Prompt कॉपी हो गया";
+   } catch (error) {
+     box.focus(); box.select();
+     const copied = document.execCommand("copy");
+     this.textContent = copied ? "✅ Prompt कॉपी हो गया" : "Prompt चुनकर कॉपी करें";
+   }
+ });
 
 </script>
 </body>
