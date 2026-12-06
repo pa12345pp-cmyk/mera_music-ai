@@ -742,6 +742,21 @@ footer {
     <div class="video-studio-panel">
       <h3>🎬 DJ Music Video Maker — आपके लैपटॉप पर</h3>
       <p class="video-studio-note">यह नया Local Video Maker आपके Chrome ब्राउज़र में चलता है। MP3/WAV आपके कंप्यूटर से बाहर नहीं जाता और Hugging Face GPU या Colab की जरूरत नहीं है। यह गाने की Beat पर चलने वाला animated DJ visualizer वीडियो बनाता है—AI से असली इंसान/डांस सीन बनाने वाला जनरेटिव वीडियो नहीं।</p>
+      <div class="story-video-planner" style="display:grid;gap:12px;margin:18px 0;padding:18px;border:1px solid rgba(255,203,112,.35);border-radius:16px;background:rgba(36,30,64,.72);">
+        <span class="dj-badge">🎬 CONTENT-TO-VIDEO • पहला टेस्ट</span>
+        <h3 style="margin:0;color:var(--gold);">कहानी से मूवी सीन तैयार करें</h3>
+        <p class="notice">अपनी कहानी लिखें। यह टेस्ट संवाद, सीन, किरदारों के भाव और एक्शन का स्टोरीबोर्ड बनाएगा। अभी यह AI वीडियो रेंडर नहीं करता; असली जनरेटिव वीडियो इंजन अगले चरण में जोड़ा जाएगा।</p>
+        <label for="storyVideoText">कहानी / कंटेंट</label>
+        <textarea id="storyVideoText" rows="4" maxlength="1800">एक भक्त मंदिर में हनुमान जी के सामने हाथ जोड़कर प्रार्थना करता है। उसके चेहरे पर श्रद्धा और आँखों में विश्वास है। वह कहता है: हे संकटमोचन हनुमान, मेरी रक्षा करना।</textarea>
+        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;">
+          <div><label for="storyVideoGenre">वीडियो प्रकार</label><select id="storyVideoGenre"><option value="devotional">हनुमान भक्ति</option><option value="cinematic">Cinematic कहानी</option><option value="action">Action</option><option value="romance">Romantic</option><option value="motivation">Motivational</option><option value="promo">Promotional</option></select></div>
+          <div><label for="storyVideoDuration">टेस्ट अवधि</label><select id="storyVideoDuration"><option value="5">5 सेकंड</option><option value="10" selected>10 सेकंड</option></select></div>
+          <div><label for="storyVideoRatio">वीडियो आकार</label><select id="storyVideoRatio"><option value="16:9">YouTube 16:9</option><option value="9:16">Reels / Shorts 9:16</option><option value="1:1">Square 1:1</option></select></div>
+        </div>
+        <div class="actions"><button type="button" class="btn btn-main" id="buildStoryboardBtn">✨ सीन और डायलॉग तैयार करें</button></div>
+        <div id="storyboardStatus" class="status" aria-live="polite"></div>
+        <div id="storyboardOutput" class="dj-output" hidden aria-live="polite"></div>
+      </div>
       <div class="local-video-maker" style="display:grid;gap:14px;padding:16px;border:1px solid rgba(255,255,255,.16);border-radius:16px;background:rgba(8,12,30,.35);">
         <label for="localVideoAudio">अपना MP3 / WAV गाना चुनें</label>
         <input id="localVideoAudio" type="file" accept="audio/*">
@@ -1707,6 +1722,47 @@ async function submitDjTask(options) {
   setCanvasSize(); drawFrame();
 })();
 
-</script>
+
+/* Content-to-video storyboard prototype. This does not claim to render AI video. */
+(() => {
+  const button = document.getElementById("buildStoryboardBtn");
+  if (!button) return;
+  const textBox = document.getElementById("storyVideoText");
+  const output = document.getElementById("storyboardOutput");
+  const status = document.getElementById("storyboardStatus");
+  const genre = document.getElementById("storyVideoGenre");
+  const duration = document.getElementById("storyVideoDuration");
+  const ratio = document.getElementById("storyVideoRatio");
+  const profiles = {
+    devotional: [["स्थापना","मंदिर का शांत wide shot, दीपक की लौ और हल्का धुआँ","भक्त हाथ जोड़ता है; आँखों में श्रद्धा, चेहरा शांत","धीमा push-in, स्थिर और विनम्र गति"],["प्रार्थना","भक्त का close-up, पीछे हनुमान जी की मूर्ति softly lit","होंठ संवाद के साथ चलें; आँखें नम, भाव विश्वासपूर्ण","कैमरा चेहरे की ओर धीरे बढ़े; हाथ जुड़े रहें"]],
+    cinematic: [["परिचय","कहानी के मुख्य स्थान का cinematic establishing shot","मुख्य किरदार आसपास देखकर स्थिति समझता है","धीमा tracking shot"],["भाव","किरदार का close-up और वातावरण का cutaway","संवाद के अनुसार चेहरे पर आश्चर्य से दृढ़ता","धीमा push-in और natural body movement"]],
+    action: [["तनाव","लो-एंगल से किरदार का cinematic प्रवेश","भौंहें तनीं, जबड़ा मजबूत, शरीर सतर्क","तेज़ tracking और controlled camera shake"],["एक्शन","किरदार बाधा की ओर तेजी से बढ़ता है","चेहरे पर दृढ़ता; हाथ और शरीर की coordinated movement","तेज़ cut, स्पष्ट action silhouette"]],
+    romance: [["मुलाकात","नरम रोशनी में दो किरदार आमने-सामने","हल्की मुस्कान, आँखों में अपनापन","धीमा lateral camera move"],["संवाद","दोनों किरदारों के alternating close-ups","बात के साथ natural lip movement और भाव","soft focus और gentle push-in"]],
+    motivation: [["चुनौती","सुबह की रोशनी में अकेला किरदार आगे देखता है","चेहरे पर चिंता से संकल्प का बदलाव","धीमा low-angle push-in"],["संकल्प","किरदार कदम बढ़ाता है; पृष्ठभूमि खुलती है","आत्मविश्वास, सीधी मुद्रा और मजबूत चाल","forward tracking shot"]],
+    promo: [["ब्रांड परिचय","उत्पाद या ब्रांड का साफ hero shot","प्रस्तुतकर्ता कैमरे की ओर देखकर बोलता है","smooth reveal"],["मुख्य संदेश","उत्पाद के उपयोग और मुख्य लाभ का दृश्य","स्पष्ट, मित्रवत और भरोसेमंद अभिव्यक्ति","close-up से wide shot"]]
+  };
+  button.addEventListener("click", () => {
+    const story = textBox.value.trim();
+    if (!story) { status.textContent = "पहले कहानी या कंटेंट लिखें।"; output.hidden = true; return; }
+    const scenes = profiles[genre.value] || profiles.cinematic;
+    const seconds = Number(duration.value);
+    const names = {devotional:"हनुमान भक्ति",cinematic:"Cinematic",action:"Action",romance:"Romantic",motivation:"Motivational",promo:"Promotional"};
+    const dialogue = genre.value === "devotional" ? "हे संकटमोचन हनुमान, मेरी रक्षा करना।" : (story.length > 110 ? story.slice(0,107) + "…" : story);
+    output.innerHTML = "";
+    const h = document.createElement("h3"); h.textContent = "🎞️ " + names[genre.value] + " — " + seconds + " सेकंड • " + ratio.value; output.appendChild(h);
+    const p = document.createElement("p"); p.className = "notice"; p.textContent = "कहानी: " + story; output.appendChild(p);
+    scenes.forEach((scene,i) => {
+      const card = document.createElement("div"); card.style.cssText = "padding:12px;margin-top:10px;border:1px solid var(--border);border-radius:12px;background:rgba(255,255,255,.035)";
+      const title = document.createElement("strong"); title.style.color = "var(--gold)"; title.textContent = "सीन " + (i+1) + " — " + scene[0] + " (" + (seconds/2) + " सेकंड)";
+      const fields = [["दृश्य",scene[1]],["चेहरे के भाव / अभिनय",scene[2]],["कैमरा / एक्शन",scene[3]],["हिंदी संवाद","“"+dialogue+"”"]];
+      card.appendChild(title);
+      fields.forEach(([label,value]) => { const row=document.createElement("p"); row.className="notice"; row.textContent=label+": "+value; card.appendChild(row); });
+      output.appendChild(card);
+    });
+    const note=document.createElement("p"); note.className="notice"; note.textContent="यह स्टोरीबोर्ड है, अभी वीडियो फ़ाइल नहीं। असली किरदार, lip-sync और motion के लिए generative video backend जोड़ना बाकी है।"; output.appendChild(note);
+    output.hidden=false; status.textContent="✅ स्टोरीबोर्ड तैयार — इस चरण में GPU/API खर्च नहीं हुआ।";
+  });
+})();
+\n</script>
 </body>
 </html>
