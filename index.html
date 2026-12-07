@@ -872,8 +872,14 @@ body[data-page="signup"] #dj-video-studio {display:none!important}
         <textarea id="storyVideoText" rows="4" maxlength="1800">एक भक्त मंदिर में हनुमान जी के सामने हाथ जोड़कर प्रार्थना करता है। उसके चेहरे पर श्रद्धा और आँखों में विश्वास है। वह कहता है: हे संकटमोचन हनुमान, मेरी रक्षा करना।</textarea>
         <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;">
           <div><label for="storyVideoGenre">वीडियो प्रकार</label><select id="storyVideoGenre"><option value="devotional">हनुमान भक्ति</option><option value="cinematic">Cinematic कहानी</option><option value="action">Action</option><option value="romance">Romantic</option><option value="motivation">Motivational</option><option value="promo">Promotional</option></select></div>
-          <div><label for="storyVideoDuration">टेस्ट अवधि</label><select id="storyVideoDuration"><option value="5">5 सेकंड</option><option value="10" selected>10 सेकंड</option></select></div>
-          <div><label for="storyVideoRatio">वीडियो आकार</label><select id="storyVideoRatio"><option value="16:9">YouTube 16:9</option><option value="9:16">Reels / Shorts 9:16</option><option value="1:1">Square 1:1</option></select></div>
+          <div><label for="storyVideoDuration">वीडियो अवधि</label><select id="storyVideoDuration"><option value="10" selected>10 सेकंड</option><option value="30">30 सेकंड</option><option value="60">60 सेकंड</option></select></div>
+          <div><label for="storyVideoRatio">वीडियो आकार</label><select id="storyVideoRatio"><option value="9:16" selected>Reels / Shorts 9:16</option><option value="16:9">YouTube 16:9</option><option value="1:1">Square 1:1</option></select></div>
+          <div><label for="storyVideoLanguage">वीडियो भाषा</label><select id="storyVideoLanguage"><option value="Hindi" selected>हिंदी</option><option value="English">English</option><option value="Kannada">ಕನ್ನಡ</option></select></div>
+          <div><label for="storyVideoVoice">आवाज़ / संवाद</label><select id="storyVideoVoice"><option value="male" selected>गहरी पुरुष आवाज़</option><option value="female">महिला आवाज़</option><option value="none">बिना आवाज़</option></select></div>
+        </div>
+        <div class="video-generation-status" style="padding:12px;border:1px solid rgba(255,203,112,.28);border-radius:12px;background:rgba(255,203,112,.07);">
+          <strong>अगला चरण: AI Video Engine कनेक्शन</strong>
+          <p class="notice" style="margin:6px 0 0;">अभी यहाँ कहानी, सीन और प्रोडक्शन सेटिंग तैयार होंगी। असली MP4 जनरेशन API जोड़ने के बाद सक्रिय होगा। अभी कोई वीडियो API खर्च नहीं होगा।</p>
         </div>
         <div class="actions"><button type="button" class="btn btn-main" id="buildStoryboardBtn">✨ सीन और डायलॉग तैयार करें</button></div>
         <div id="storyboardStatus" class="status" aria-live="polite"></div>
@@ -1855,6 +1861,8 @@ async function submitDjTask(options) {
   const genre = document.getElementById("storyVideoGenre");
   const duration = document.getElementById("storyVideoDuration");
   const ratio = document.getElementById("storyVideoRatio");
+  const language = document.getElementById("storyVideoLanguage");
+  const voice = document.getElementById("storyVideoVoice");
   const profiles = {
     devotional: [["स्थापना","मंदिर का शांत wide shot, दीपक की लौ और हल्का धुआँ","भक्त हाथ जोड़ता है; आँखों में श्रद्धा, चेहरा शांत","धीमा push-in, स्थिर और विनम्र गति"],["प्रार्थना","भक्त का close-up, पीछे हनुमान जी की मूर्ति softly lit","होंठ संवाद के साथ चलें; आँखें नम, भाव विश्वासपूर्ण","कैमरा चेहरे की ओर धीरे बढ़े; हाथ जुड़े रहें"]],
     cinematic: [["परिचय","कहानी के मुख्य स्थान का cinematic establishing shot","मुख्य किरदार आसपास देखकर स्थिति समझता है","धीमा tracking shot"],["भाव","किरदार का close-up और वातावरण का cutaway","संवाद के अनुसार चेहरे पर आश्चर्य से दृढ़ता","धीमा push-in और natural body movement"]],
@@ -1871,7 +1879,10 @@ async function submitDjTask(options) {
     const names = {devotional:"हनुमान भक्ति",cinematic:"Cinematic",action:"Action",romance:"Romantic",motivation:"Motivational",promo:"Promotional"};
     const dialogue = genre.value === "devotional" ? "हे संकटमोचन हनुमान, मेरी रक्षा करना।" : (story.length > 110 ? story.slice(0,107) + "…" : story);
     output.innerHTML = "";
+    const languageNames = {Hindi:"हिंदी",English:"English",Kannada:"ಕನ್ನಡ"};
+    const voiceNames = {male:"गहरी पुरुष आवाज़",female:"महिला आवाज़",none:"बिना आवाज़"};
     const h = document.createElement("h3"); h.textContent = "🎞️ " + names[genre.value] + " — " + seconds + " सेकंड • " + ratio.value; output.appendChild(h);
+    const settings = document.createElement("p"); settings.className = "notice"; settings.textContent = "भाषा: " + (languageNames[language.value] || language.value) + " • आवाज़: " + voiceNames[voice.value]; output.appendChild(settings);
     const p = document.createElement("p"); p.className = "notice"; p.textContent = "कहानी: " + story; output.appendChild(p);
     scenes.forEach((scene,i) => {
       const card = document.createElement("div"); card.style.cssText = "padding:12px;margin-top:10px;border:1px solid var(--border);border-radius:12px;background:rgba(255,255,255,.035)";
