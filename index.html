@@ -272,6 +272,53 @@ footer {
   .two { grid-template-columns: 1fr; gap: 0; }
   .actions .btn { flex-basis: 100%; }
 }
+
+/* ===== Mera Music AI approved home reference ===== */
+:root{--bg:#080313;--panel:#160a2b;--gold:#ffd978;--pink:#d83bff;--border:rgba(220,151,255,.28)}
+body{background:#080313;color:#fff;font-family:Arial,"Noto Sans Devanagari",sans-serif}
+header{position:sticky;top:0;z-index:50;padding:9px 0;background:rgba(7,3,18,.96);backdrop-filter:blur(14px);border-bottom:1px solid rgba(213,130,255,.25)}
+header .wrap{width:min(1480px,96%)}
+.nav{gap:10px}
+.nav a{margin:0 7px;color:#f8efff;font-weight:600}
+.brand-lockup img{width:64px;height:64px}
+.logo{font-family:Georgia,serif;font-size:26px;color:#ffe7a0;text-shadow:0 0 12px #ffb82e}
+.brand-copy small{font-size:10px;color:#e6d7ff}
+.hero{width:100%;max-width:none;min-height:310px;margin:0;padding:25px max(4vw,22px);display:grid;grid-template-columns: minmax(120px,26%) 1fr minmax(180px,30%);align-items:center;gap:20px;text-align:center;position:relative;overflow:hidden;background:radial-gradient(ellipse at 82% 45%,rgba(255,151,50,.5),transparent 34%),radial-gradient(ellipse at 50% 10%,rgba(139,30,190,.5),transparent 55%),linear-gradient(110deg,#031b12,#18072c 52%,#54203e);border-bottom:2px solid #d58a38}
+.hero:after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(90deg,rgba(0,0,0,.05),rgba(0,0,0,.1) 55%,rgba(0,0,0,.12))}
+.hero-logo{width:min(260px,100%);height:auto;max-height:250px;object-fit:contain;margin:0 auto;z-index:1;filter:drop-shadow(0 0 18px #ffc65b)}
+.hero .pill{display:none}
+.hero h1{font-family:Georgia,serif;font-size:clamp(34px,4.3vw,62px);color:#ffe6a0;text-shadow:0 2px 15px #ffb52b;margin:0 0 8px;letter-spacing:0}
+.hero h1 span{color:#ffe7a0}
+.hero p{font-size:clamp(15px,1.5vw,21px);color:#fff1d2;margin:0 auto 12px;max-width:640px}
+.hero:before{content:"🙏";position:absolute;right:3%;top:10%;font-size:clamp(100px,17vw,220px);opacity:.82;filter:drop-shadow(0 0 22px #ffb74d);z-index:0}
+.hero .btn{z-index:2;justify-self:center}
+.home-tools{width:min(1480px,96%);margin:14px auto 12px;display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.home-tool{min-height:132px;border-radius:18px;padding:16px 18px;display:flex;gap:13px;align-items:center;color:#fff;text-decoration:none;border:1px solid rgba(255,255,255,.22);box-shadow:0 8px 24px rgba(0,0,0,.35);transition:transform .18s,filter .18s}
+.home-tool:hover{transform:translateY(-3px);filter:brightness(1.12)}
+.home-tool .tool-icon{font-size:38px;min-width:52px;text-align:center}
+.home-tool strong{display:block;font-size:19px;margin-bottom:4px}
+.home-tool small{display:block;font-size:13px;line-height:1.45;color:#fff}
+.home-tool .tool-cta{display:inline-block;margin-top:8px;padding:6px 14px;border-radius:24px;background:rgba(255,255,255,.22);font-weight:700;font-size:13px}
+.home-tool.music{background:linear-gradient(135deg,#6f0eb0,#26044f)}
+.home-tool.song{background:linear-gradient(135deg,#087b3d,#073d25)}
+.home-tool.video{background:linear-gradient(135deg,#0878d8,#062d73)}
+.home-tool.affirm{background:linear-gradient(135deg,#c0168e,#570a52)}
+.home-categories{width:min(1480px,96%);margin:18px auto 22px}
+.home-categories h2{font-size:22px;margin:0 0 12px;color:#fff}
+.category-grid{display:grid;grid-template-columns:repeat(6,1fr);gap:12px}
+.category-tile{min-height:118px;border-radius:15px;border:1px solid #bd67e7;background:linear-gradient(145deg,#34104e,#10091f);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:10px;color:#fff;box-shadow:0 4px 18px rgba(190,61,255,.18)}
+.category-tile .cat-emoji{font-size:35px;line-height:1.2}
+.category-tile strong{font-size:14px;margin-top:5px}
+.home-benefits{width:min(1480px,96%);margin:18px auto 24px;padding:14px 10px;border-top:1px solid #56236c;border-bottom:1px solid #56236c;display:grid;grid-template-columns:repeat(5,1fr);gap:10px}
+.home-benefit{display:flex;align-items:center;gap:10px;font-size:13px;color:#f7eaff}
+.home-benefit b{display:block;font-size:14px;color:#fff}
+.home-benefit .benefit-icon{font-size:27px;color:#e46cff}
+.grid{width:min(1160px,94%);padding-top:25px}
+.card,.dj-card,.video-studio-panel{background:linear-gradient(145deg,#1c1031,#10091f);border-color:rgba(206,123,255,.28)}
+.btn-main{background:linear-gradient(110deg,#ffd66e,#d72dff);color:#1c0829}
+@media(max-width:900px){.home-tools{grid-template-columns:repeat(2,1fr)}.category-grid{grid-template-columns:repeat(3,1fr)}.hero{grid-template-columns:130px 1fr;min-height:260px}.hero:before{font-size:130px;right:1%}.hero-logo{max-height:180px}.home-benefits{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:600px){header .wrap{width:96%}.nav{justify-content:center}.brand-lockup{width:100%;justify-content:center}.nav nav{display:flex;flex-wrap:wrap;justify-content:center}.nav a{font-size:12px;margin:3px 6px}.hero{grid-template-columns:1fr;gap:7px;padding:18px 16px;min-height:0}.hero-logo{width:115px;height:115px}.hero:before{font-size:110px;right:0;top:15%;opacity:.3}.hero h1{font-size:34px}.hero p{font-size:15px}.home-tools{grid-template-columns:1fr 1fr;gap:9px}.home-tool{padding:12px;min-height:128px;display:block}.home-tool .tool-icon{font-size:28px;text-align:left}.home-tool strong{font-size:15px}.home-tool small{font-size:11px}.home-tool .tool-cta{font-size:11px}.category-grid{grid-template-columns:repeat(2,1fr);gap:8px}.category-tile{min-height:105px}.home-benefits{grid-template-columns:1fr 1fr}.home-benefit{font-size:11px}.home-benefit b{font-size:12px}}
+
 </style>
 </head>
 
@@ -286,16 +333,18 @@ footer {
       </div>
     </div>
     <nav aria-label="मुख्य नेविगेशन">
-      <a href="#studio">गीत स्टूडियो</a>
-      <a href="#dj-music-studio">DJ Music</a>
-      <a href="#dj-video-studio">DJ वीडियो</a>
-      <a href="#music">मेरे गाने</a>
+      <a href="#home">⌂ Home</a>
+      <a href="#studio">♫ Create Music</a>
+      <a href="#dj-video-studio">▣ AI Video</a>
+      <a href="#affirmation-studio">✿ Affirmation</a>
+      <a href="#music">▱ My Library</a>
     </nav>
+    <div class="nav-auth"><a href="#login">Login</a><a href="#signup">Sign Up</a></div>
   </div>
 </header>
 
 <main>
-  <section class="hero wrap">
+  <section class="hero wrap" id="home">
     <img class="hero-logo" src="assets/mera-music-ai-logo.webp" alt="Mera Music AI — फाइनल ब्रांड लोगो" width="150" height="150">
     <span class="pill">✨ आपका अपना संगीत स्टूडियो</span>
     <h1>दिल की बात को बनाइए<br><span>गीत के अंदाज़ में</span></h1>
@@ -303,6 +352,32 @@ footer {
     <button class="btn btn-main" onclick="document.getElementById('studio').scrollIntoView({behavior:'smooth'})">
       🎼 गीत बनाना शुरू करें
     </button>
+  </section>
+
+
+  <section class="home-tools" aria-label="मुख्य AI स्टूडियो">
+    <a class="home-tool music" href="#studio"><span class="tool-icon">♫</span><span><strong>Text to Music</strong><small>अपना गीत लिखें और AI से संगीत बनाएं</small><span class="tool-cta">Music बनाएं →</span></span></a>
+    <a class="home-tool song" href="#studio"><span class="tool-icon">🎙️</span><span><strong>AI Song Generator</strong><small>Lyrics, Style और Voice चुनकर पूरा गाना बनाएं</small><span class="tool-cta">गाना बनाएं →</span></span></a>
+    <a class="home-tool video" href="#dj-video-studio"><span class="tool-icon">▣</span><span><strong>AI Video Studio</strong><small>अपने गाने का AI वीडियो बनाने की तैयारी</small><span class="tool-cta">वीडियो बनाएं →</span></span></a>
+    <a class="home-tool affirm" href="#affirmation-studio"><span class="tool-icon">❀</span><span><strong>Affirmation Studio</strong><small>सकारात्मक सोच और सफलता के लिए ऑडियो</small><span class="tool-cta">Affirmation बनाएं →</span></span></a>
+  </section>
+  <section class="home-categories">
+    <h2>🔥 लोकप्रिय श्रेणियाँ (Popular Categories)</h2>
+    <div class="category-grid">
+      <div class="category-tile"><span class="cat-emoji">🙏</span><strong>हनुमान भजन</strong></div>
+      <div class="category-tile"><span class="cat-emoji">🦚</span><strong>कृष्ण भजन</strong></div>
+      <div class="category-tile"><span class="cat-emoji">🔱</span><strong>शिव भजन</strong></div>
+      <div class="category-tile"><span class="cat-emoji">❤️</span><strong>रोमांटिक गाने</strong></div>
+      <div class="category-tile"><span class="cat-emoji">🥁</span><strong>लोकगीत</strong></div>
+      <div class="category-tile"><span class="cat-emoji">🌄</span><strong>प्रेरणादायक Affirmation</strong></div>
+    </div>
+  </section>
+  <section class="home-benefits" aria-label="मुख्य सुविधाएँ">
+    <div class="home-benefit"><span class="benefit-icon">♫</span><span><b>AI Music Creation</b>Text to Song</span></div>
+    <div class="home-benefit"><span class="benefit-icon">▣</span><span><b>AI Video Generation</b>With Action & Scenes</span></div>
+    <div class="home-benefit"><span class="benefit-icon">〰</span><span><b>Multiple Voices</b>Male • Female • Devotional</span></div>
+    <div class="home-benefit"><span class="benefit-icon">⚙</span><span><b>Multiple Languages</b>Hindi • English • Kannada</span></div>
+    <div class="home-benefit"><span class="benefit-icon">🛡</span><span><b>High Quality Output</b>MP3 • MP4 • HD</span></div>
   </section>
 
   <div class="wrap grid">
