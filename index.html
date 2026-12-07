@@ -885,6 +885,29 @@ body[data-page="signup"] #dj-video-studio {display:none!important}
         <div id="storyboardStatus" class="status" aria-live="polite"></div>
         <div id="storyboardOutput" class="dj-output" hidden aria-live="polite"></div>
       </div>
+      <div id="aiMusicVideoStudio" class="story-video-planner" style="display:grid;gap:12px;margin:18px 0;padding:18px;border:1px solid rgba(255,203,112,.45);border-radius:16px;background:rgba(36,30,64,.82);">
+        <span class="dj-badge">✨ AI MUSIC VIDEO • नया स्टूडियो</span>
+        <h3 style="margin:0;color:var(--gold);">अपने गाने के साथ AI किरदार वाला वीडियो बनाएँ</h3>
+        <p class="notice">यह नया स्टूडियो आपकी MP3 और किरदार की तस्वीर लेकर AI वीडियो बनाने की तैयारी करता है। सुरक्षित वीडियो इंजन अभी कनेक्ट नहीं है; इसलिए यह पेज अभी कोई वीडियो जनरेट करने या API खर्च करने का दावा नहीं करता।</p>
+        <label for="aiMusicVideoAudio">अपना MP3 / WAV गाना चुनें</label>
+        <input id="aiMusicVideoAudio" type="file" accept="audio/mpeg,audio/wav,audio/*">
+        <label for="aiMusicVideoImage">किरदार की तस्वीर (JPG / PNG)</label>
+        <input id="aiMusicVideoImage" type="file" accept="image/png,image/jpeg">
+        <img id="aiMusicVideoImagePreview" alt="किरदार की तस्वीर का प्रीव्यू" hidden style="width:100%;max-width:260px;max-height:260px;object-fit:contain;border-radius:12px;border:1px solid rgba(255,255,255,.2);">
+        <label for="aiMusicVideoPrompt">सीन और एक्शन का विवरण</label>
+        <textarea id="aiMusicVideoPrompt" rows="4" maxlength="1600">भगवान हनुमान जी का चेहरा और पूरा ऊपरी शरीर साफ दिखाई दे। वे धीरे से दाहिना हाथ आशीर्वाद की मुद्रा में उठाएँ। पीछे भगवा ध्वज हवा में लहराए, सुनहरी दिव्य रोशनी हो। कैमरा स्थिर रहे और चेहरे या हाथ का आकार न बदले।</textarea>
+        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:10px;">
+          <div><label for="aiMusicVideoDuration">वीडियो अवधि</label><select id="aiMusicVideoDuration"><option value="10">10 सेकंड</option><option value="30">30 सेकंड</option><option value="60">60 सेकंड</option></select></div>
+          <div><label for="aiMusicVideoRatio">वीडियो आकार</label><select id="aiMusicVideoRatio"><option value="9:16">Reels / Shorts 9:16</option><option value="16:9">YouTube 16:9</option><option value="1:1">Square 1:1</option></select></div>
+          <div><label for="aiMusicVideoLanguage">भाषा</label><select id="aiMusicVideoLanguage"><option value="Hindi">हिंदी</option><option value="English">English</option><option value="Kannada">ಕನ್ನಡ</option></select></div>
+        </div>
+        <div style="padding:12px;border:1px solid rgba(255,203,112,.28);border-radius:12px;background:rgba(255,203,112,.07);">
+          <strong>सुरक्षित टेस्ट मोड</strong>
+          <p id="aiMusicVideoStatus" class="notice" style="margin:6px 0 0;" aria-live="polite">गाना और तस्वीर चुनें। अभी कोई API कॉल या भुगतान नहीं होगा। वीडियो जनरेशन Backend जुड़ने के बाद सक्रिय होगा।</p>
+        </div>
+        <button type="button" class="btn btn-main" id="aiMusicVideoPrepare">वीडियो प्रोजेक्ट तैयार करें</button>
+        <pre id="aiMusicVideoProject" hidden style="white-space:pre-wrap;overflow-wrap:anywhere;background:rgba(0,0,0,.25);padding:12px;border-radius:10px;"></pre>
+      </div>
       <div class="local-video-maker" style="display:grid;gap:14px;padding:16px;border:1px solid rgba(255,255,255,.16);border-radius:16px;background:rgba(8,12,30,.35);">
         <label for="localVideoAudio">अपना MP3 / WAV गाना चुनें</label>
         <input id="localVideoAudio" type="file" accept="audio/*">
@@ -1945,6 +1968,48 @@ async function submitDjTask(options) {
   showPage(initial === "dj-video-studio" ? "video" : initial === "affirmation-studio" ? "affirmation" : initial === "music" ? "library" : initial === "studio" ? "studio" : initial === "login" ? "login" : initial === "signup" ? "signup" : "home", false);
 })();
 
+
+const aiMusicVideoImageInput = document.getElementById("aiMusicVideoImage");
+const aiMusicVideoImagePreview = document.getElementById("aiMusicVideoImagePreview");
+const aiMusicVideoStatus = document.getElementById("aiMusicVideoStatus");
+const aiMusicVideoProject = document.getElementById("aiMusicVideoProject");
+let aiMusicVideoImageUrl = "";
+if (aiMusicVideoImageInput && aiMusicVideoImagePreview) {
+  aiMusicVideoImageInput.addEventListener("change", () => {
+    const file = aiMusicVideoImageInput.files && aiMusicVideoImageInput.files[0];
+    if (!file) return;
+    if (aiMusicVideoImageUrl) URL.revokeObjectURL(aiMusicVideoImageUrl);
+    aiMusicVideoImageUrl = URL.createObjectURL(file);
+    aiMusicVideoImagePreview.src = aiMusicVideoImageUrl;
+    aiMusicVideoImagePreview.hidden = false;
+    aiMusicVideoStatus.textContent = "तस्वीर लोड हो गई। अब गाना चुनें और प्रोजेक्ट तैयार करें।";
+  });
+}
+const aiMusicVideoPrepare = document.getElementById("aiMusicVideoPrepare");
+if (aiMusicVideoPrepare) {
+  aiMusicVideoPrepare.addEventListener("click", () => {
+    const audio = document.getElementById("aiMusicVideoAudio").files[0];
+    const image = document.getElementById("aiMusicVideoImage").files[0];
+    const prompt = document.getElementById("aiMusicVideoPrompt").value.trim();
+    if (!audio || !image || !prompt) {
+      aiMusicVideoStatus.textContent = "कृपया MP3/WAV गाना, JPG/PNG तस्वीर और सीन का विवरण भरें।";
+      return;
+    }
+    const project = {
+      project: "Mera Music AI - AI Music Video",
+      audio_file: audio.name,
+      character_image: image.name,
+      prompt,
+      duration_seconds: Number(document.getElementById("aiMusicVideoDuration").value),
+      aspect_ratio: document.getElementById("aiMusicVideoRatio").value,
+      language: document.getElementById("aiMusicVideoLanguage").value,
+      generation_status: "waiting_for_secure_video_backend"
+    };
+    aiMusicVideoProject.textContent = JSON.stringify(project, null, 2);
+    aiMusicVideoProject.hidden = false;
+    aiMusicVideoStatus.textContent = "प्रोजेक्ट सेटिंग तैयार हैं। अभी वास्तविक AI रेंडर चालू नहीं है; सुरक्षित Backend/API जोड़ने के बाद इसी फॉर्म से जनरेशन होगी।";
+  });
+}
 </script>
 </body>
 </html>
