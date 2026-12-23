@@ -364,6 +364,28 @@ body[data-page="signup"] #dj-video-studio {display:none!important}
 @media(max-width:900px){.hero{grid-template-columns:120px 1fr minmax(120px,28%)}.hero-deity{grid-column:3;grid-row:1 / span 5;max-height:210px}}
 @media(max-width:600px){.hero{grid-template-columns:1fr 1fr}.hero-logo{grid-column:1;grid-row:1}.hero-deity{grid-column:2;grid-row:1 / span 4;width:100%;height:150px;max-height:150px}.hero h1,.hero p,.hero .btn{grid-column:1 / -1}}
 
+
+/* Mobile-first release pass: comfortable touch targets and no iOS/Android input zoom. */
+@media (max-width: 600px) {
+  html { scroll-padding-top: 88px; }
+  body { overflow-x: hidden; }
+  input, select, textarea { font-size: 16px; min-height: 48px; }
+  textarea { min-height: 120px; }
+  button, .btn, a.btn { min-height: 48px; touch-action: manipulation; }
+  .wrap, .grid, .home-tools, .home-categories, .home-benefits { width: 94%; }
+  .card, .dj-card, .video-studio-panel { padding: 15px; border-radius: 15px; }
+  .actions { gap: 9px; }
+  .actions .btn { width: 100%; flex: 1 1 100%; }
+  .video-studio-frame, .dj-video-frame { height: min(72vh, 680px); min-height: 420px; }
+  .result { padding: 14px; overflow-wrap: anywhere; }
+  audio { min-height: 44px; }
+}
+@media (max-width: 380px) {
+  .home-tools { grid-template-columns: 1fr; }
+  .home-tool { min-height: 0; display: grid; grid-template-columns: 42px 1fr; align-items: center; }
+  .home-tool .tool-icon { grid-row: 1 / span 3; }
+  .hero h1 { font-size: 29px; }
+}
 </style>
 </head>
 
@@ -1520,6 +1542,28 @@ document.getElementById("generateAudioBtn").addEventListener("click", async () =
         if (!song || !song.file) throw new Error("गाना बन गया, लेकिन MP3 फ़ाइल का लिंक नहीं मिला।");
         const audioUrl = new URL(song.file, base).href;
         generatedAudio.src = audioUrl;
+        // Pass the newly generated song into the video studio automatically when the
+        // browser permits a CORS-readable download. No manual re-selection is needed.
+        const videoAudioInput = document.getElementById("aiMusicVideoAudio");
+        if (videoAudioInput) {
+          try {
+            const audioResponse = await fetch(audioUrl, { mode: "cors" });
+            if (!audioResponse.ok) throw new Error("Audio download returned HTTP " + audioResponse.status);
+            const audioBlob = await audioResponse.blob();
+            const audioFile = new File([audioBlob], "mera-music-ai-song." + (selectedAudioFormat === "wav" ? "wav" : "mp3"), { type: audioBlob.type || (selectedAudioFormat === "wav" ? "audio/wav" : "audio/mpeg") });
+            const transfer = new DataTransfer();
+            transfer.items.add(audioFile);
+            videoAudioInput.files = transfer.files;
+            videoAudioInput.dispatchEvent(new Event("change", { bubbles: true }));
+            if (typeof aiMusicVideoStatus !== "undefined" && aiMusicVideoStatus) {
+              aiMusicVideoStatus.textContent = "🎵 आपका नया गाना वीडियो स्टूडियो में अपने-आप जुड़ गया है। अब केवल वीडियो का दृश्य और तस्वीर चुनें।";
+            }
+          } catch (attachError) {
+            if (typeof aiMusicVideoStatus !== "undefined" && aiMusicVideoStatus) {
+              aiMusicVideoStatus.textContent = "गाना तैयार है। ब्राउज़र ने अपने-आप वीडियो में जोड़ने की अनुमति नहीं दी; MP3 डाउनलोड करके वीडियो स्टूडियो में चुनें।";
+            }
+          }
+        }
         generatedAudio.hidden = false;
         downloadGeneratedAudio.href = audioUrl;
         downloadGeneratedAudio.download = "mera-music-ai-song." + (selectedAudioFormat === "wav" ? "wav" : "mp3");
