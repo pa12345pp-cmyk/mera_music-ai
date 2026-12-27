@@ -919,15 +919,15 @@ body[data-page="signup"] #dj-video-studio {display:none!important}
         <label for="aiMusicVideoPrompt">सीन और एक्शन का विवरण</label>
         <textarea id="aiMusicVideoPrompt" rows="4" maxlength="1600">भगवान हनुमान जी का चेहरा और पूरा ऊपरी शरीर साफ दिखाई दे। वे धीरे से दाहिना हाथ आशीर्वाद की मुद्रा में उठाएँ। पीछे भगवा ध्वज हवा में लहराए, सुनहरी दिव्य रोशनी हो। कैमरा स्थिर रहे और चेहरे या हाथ का आकार न बदले।</textarea>
         <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:10px;">
-          <div><label for="aiMusicVideoDuration">वीडियो अवधि</label><select id="aiMusicVideoDuration"><option value="10">10 सेकंड</option><option value="30">30 सेकंड</option><option value="60">60 सेकंड</option></select></div>
+          <div><label for="aiMusicVideoDuration">वीडियो अवधि</label><select id="aiMusicVideoDuration"><option value="10">10 सेकंड</option><option value="5">5 सेकंड</option><option value="12">12 सेकंड</option></select></div>
           <div><label for="aiMusicVideoRatio">वीडियो आकार</label><select id="aiMusicVideoRatio"><option value="9:16">Reels / Shorts 9:16</option><option value="16:9">YouTube 16:9</option><option value="1:1">Square 1:1</option></select></div>
           <div><label for="aiMusicVideoLanguage">भाषा</label><select id="aiMusicVideoLanguage"><option value="Hindi">हिंदी</option><option value="English">English</option><option value="Kannada">ಕನ್ನಡ</option></select></div>
         </div>
         <div style="padding:12px;border:1px solid rgba(255,203,112,.28);border-radius:12px;background:rgba(255,203,112,.07);">
           <strong>सुरक्षित टेस्ट मोड</strong>
-          <p id="aiMusicVideoStatus" class="notice" style="margin:6px 0 0;" aria-live="polite">गाना और तस्वीर चुनें। अभी कोई API कॉल या भुगतान नहीं होगा। वीडियो जनरेशन Backend जुड़ने के बाद सक्रिय होगा।</p>
+          <p id="aiMusicVideoStatus" class="notice" style="margin:6px 0 0;" aria-live="polite">गाना और तस्वीर चुनें। Agnes AI वीडियो जनरेशन सक्रिय है। अवधि 4–12 सेकंड और गाना 15 MB तक रखें।</p>
         </div>
-        <button type="button" class="btn btn-main" id="aiMusicVideoPrepare">वीडियो प्रोजेक्ट तैयार करें</button>
+        <button type="button" class="btn btn-main" id="aiMusicVideoPrepare">वीडियो बनाएँ</button>
         <pre id="aiMusicVideoProject" hidden style="white-space:pre-wrap;overflow-wrap:anywhere;background:rgba(0,0,0,.25);padding:12px;border-radius:10px;"></pre>
       </div>
       <div class="local-video-maker" style="display:grid;gap:14px;padding:16px;border:1px solid rgba(255,255,255,.16);border-radius:16px;background:rgba(8,12,30,.35);">
@@ -2029,29 +2029,111 @@ if (aiMusicVideoImageInput && aiMusicVideoImagePreview) {
     aiMusicVideoStatus.textContent = "तस्वीर लोड हो गई। अब गाना चुनें और प्रोजेक्ट तैयार करें।";
   });
 }
+const AI_VIDEO_WORKER_URL = "https://mera-music-ai-video.pa12345-pp.workers.dev";
+
+function fileToDataUri(file) {
+  return new Promise((resolve, reject) => {
+    const reader = new FileReader();
+    reader.onload = () => resolve(String(reader.result || ""));
+    reader.onerror = () => reject(new Error("फ़ाइल पढ़ी नहीं जा सकी।"));
+    reader.readAsDataURL(file);
+  });
+}
+
+async function checkAiVideoStatus(videoId, statusNode, outputNode) {
+  for (let attempt = 0; attempt < 60; attempt++) {
+    await new Promise(resolve => setTimeout(resolve, 10000));
+    const response = await fetch(AI_VIDEO_WORKER_URL + "/status/" + encodeURIComponent(videoId));
+    const data = await response.json().catch(() => ({}));
+    if (!response.ok) throw new Error(data.error || data.message || ("Status check HTTP " + response.status));
+    const state = String(data.status || data.state || "").toLowerCase();
+    statusNode.textContent = "वीडियो तैयार हो रहा है… स्थिति: " + (state || "processing") + " (" + (attempt + 1) + "/60)";
+    const videoUrl = data.video_url || data.url || data.video?.url || data.output?.url;
+    if (videoUrl && /^https:\/\//i.test(videoUrl)) {
+      outputNode.innerHTML = "";
+      const video = document.createElement("video");
+      video.controls = true;
+      video.playsInline = true;
+      video.src = videoUrl;
+      video.style.cssText = "width:100%;max-width:720px;border-radius:12px;margin-top:12px;";
+      const link = document.createElement("a");
+      link.href = videoUrl;
+      link.target = "_blank";
+      link.rel = "noopener";
+      link.download = "mera-music-ai-video.mp4";
+      link.textContent = "⬇️ तैयार वीडियो खोलें / डाउनलोड करें";
+      link.style.cssText = "display:inline-block;margin-top:10px;color:var(--gold);font-weight:700;";
+      outputNode.append(video, link);
+      outputNode.hidden = false;
+      statusNode.textContent = "🎉 वीडियो तैयार है। नीचे Preview देखें या डाउनलोड लिंक खोलें।";
+      return;
+    }
+    if (["failed", "error", "cancelled"].includes(state)) {
+      throw new Error(data.message || data.error || "Agnes वीडियो जनरेशन विफल हुई।");
+    }
+    if (["completed", "succeeded", "success"].includes(state) && !videoUrl) {
+      throw new Error("Agnes ने वीडियो पूरा बताया, लेकिन response में वीडियो URL नहीं मिला: " + JSON.stringify(data).slice(0, 900));
+    }
+  }
+  throw new Error("वीडियो अभी तैयार नहीं हुआ। Worker status route से बाद में दोबारा जाँचें।");
+}
+
 const aiMusicVideoPrepare = document.getElementById("aiMusicVideoPrepare");
 if (aiMusicVideoPrepare) {
-  aiMusicVideoPrepare.addEventListener("click", () => {
+  aiMusicVideoPrepare.addEventListener("click", async () => {
     const audio = document.getElementById("aiMusicVideoAudio").files[0];
     const image = document.getElementById("aiMusicVideoImage").files[0];
     const prompt = document.getElementById("aiMusicVideoPrompt").value.trim();
+    const statusNode = aiMusicVideoStatus;
+    const outputNode = aiMusicVideoProject;
     if (!audio || !image || !prompt) {
-      aiMusicVideoStatus.textContent = "कृपया MP3/WAV गाना, JPG/PNG तस्वीर और सीन का विवरण भरें।";
+      statusNode.textContent = "कृपया MP3/WAV गाना, JPG/PNG तस्वीर और सीन का विवरण भरें।";
       return;
     }
-    const project = {
-      project: "Mera Music AI - AI Music Video",
-      audio_file: audio.name,
-      character_image: image.name,
-      prompt,
-      duration_seconds: Number(document.getElementById("aiMusicVideoDuration").value),
-      aspect_ratio: document.getElementById("aiMusicVideoRatio").value,
-      language: document.getElementById("aiMusicVideoLanguage").value,
-      generation_status: "waiting_for_secure_video_backend"
-    };
-    aiMusicVideoProject.textContent = JSON.stringify(project, null, 2);
-    aiMusicVideoProject.hidden = false;
-    aiMusicVideoStatus.textContent = "प्रोजेक्ट सेटिंग तैयार हैं। अभी वास्तविक AI रेंडर चालू नहीं है; सुरक्षित Backend/API जोड़ने के बाद इसी फॉर्म से जनरेशन होगी।";
+    if (audio.size > 15 * 1024 * 1024) {
+      statusNode.textContent = "गाने का आकार 15 MB से कम रखें।";
+      return;
+    }
+    if (image.size > 8 * 1024 * 1024) {
+      statusNode.textContent = "तस्वीर का आकार 8 MB से कम रखें।";
+      return;
+    }
+    aiMusicVideoPrepare.disabled = true;
+    aiMusicVideoPrepare.textContent = "वीडियो भेजा जा रहा है…";
+    outputNode.hidden = true;
+    outputNode.textContent = "";
+    try {
+      statusNode.textContent = "गाना और तस्वीर सुरक्षित वीडियो Worker को भेजे जा रहे हैं…";
+      const [audioDataUri, imageDataUri] = await Promise.all([fileToDataUri(audio), fileToDataUri(image)]);
+      const seconds = String(Math.max(4, Math.min(12, Number(document.getElementById("aiMusicVideoDuration").value) || 10)));
+      const payload = {
+        audioDataUri,
+        images: [imageDataUri],
+        prompt,
+        seconds,
+        aspect_ratio: document.getElementById("aiMusicVideoRatio").value
+      };
+      const response = await fetch(AI_VIDEO_WORKER_URL + "/generate", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(payload)
+      });
+      const data = await response.json().catch(() => ({}));
+      if (!response.ok) {
+        const detail = data.details ? JSON.stringify(data.details).slice(0, 1200) : "";
+        throw new Error((data.error || data.message || ("Worker HTTP " + response.status)) + (data.upstream_status ? " (Agnes HTTP " + data.upstream_status + ")" : "") + (detail ? ": " + detail : ""));
+      }
+      if (!data.video_id) throw new Error("Worker response में video_id नहीं मिला: " + JSON.stringify(data).slice(0, 900));
+      outputNode.textContent = JSON.stringify({ video_id: data.video_id, status: data.status || "processing", model: data.model || "Agnes AI" }, null, 2);
+      outputNode.hidden = false;
+      statusNode.textContent = "Agnes AI ने वीडियो जनरेशन स्वीकार कर ली है। अब परिणाम जाँचा जा रहा है…";
+      await checkAiVideoStatus(data.video_id, statusNode, outputNode);
+    } catch (error) {
+      statusNode.textContent = "वीडियो जनरेशन में समस्या: " + (error.message || "Unknown error") + "। कृपया Worker response देखें; दोबारा दबाने से पहले स्थिति जाँचें।";
+    } finally {
+      aiMusicVideoPrepare.disabled = false;
+      aiMusicVideoPrepare.textContent = "वीडियो बनाएँ";
+    }
   });
 }
 </script>
