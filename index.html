@@ -506,6 +506,15 @@ body[data-page="signup"] #dj-video-studio {display:none!important}
             </select>
           </div>
           <div>
+            <label for="vocalStyle">🎙️ गायकी और सुरों का अंदाज़</label>
+            <select id="vocalStyle">
+              <option value="blend">तीनों का मिश्रण — पुरानी मिठास, नया बॉलीवुड और गहरी भावुक आवाज़</option>
+              <option value="classic">पुराने हिंदी फिल्मी गानों जैसी मधुर गायकी</option>
+              <option value="modern">नए बॉलीवुड रोमांटिक गानों जैसी गायकी</option>
+              <option value="deep">गहरी, भारी और भावुक पुरुष आवाज़</option>
+            </select>
+          </div>
+          <div>
             <label for="mood">संगीत का मूड</label>
             <select id="mood">
               <option value="peaceful">शांत और मधुर</option>
@@ -1486,6 +1495,13 @@ document.getElementById("generateAudioBtn").addEventListener("click", async () =
     const compactVoice = {
       male:"male lead", female:"female lead", duet:"duet vocals", chorus:"group chorus"
     }[voice];
+    const vocalStyle = document.getElementById("vocalStyle").value;
+    const vocalStyleDirection = {
+      blend:"blend classic Hindi film-song sweetness, modern Bollywood romantic phrasing and a deep expressive mature male vocal; clear sustained notes, natural vibrato and emotional delivery",
+      classic:"classic Hindi cinema playback singing, graceful long melodic phrases, warm orchestral strings, expressive pitch movement and clear Hindi diction",
+      modern:"modern Bollywood romantic playback style, memorable melodic hook, smooth connected phrases, polished vocal dynamics and cinematic arrangement",
+      deep:"deep resonant mature male singing voice, emotionally rich sustained notes, controlled vibrato, expressive melodic rises and falls"
+    }[vocalStyle];
     const referenceSong = document.getElementById("referenceSong").value;
     const referenceDirection = {
       none:"",
@@ -1496,10 +1512,10 @@ document.getElementById("generateAudioBtn").addEventListener("click", async () =
       haryanvi_ragini:"original Haryanvi Ragini feel, expressive folk vocal phrasing, dholak and harmonium-led arrangement; do not reproduce any existing song melody"
     }[referenceSong] || "";
     const prompt = [
-      referenceDirection, compactStyle, compactMood, compactVoice, "lang: " + vocalLanguage,
+      referenceDirection, vocalStyleDirection, compactStyle, compactMood, compactVoice, "lang: " + vocalLanguage,
       isRagini ? compactRaginiVocal + ", " + compactRaginiArrangement : "",
       songOpening, sargamDirection, talaDetails.description, melodyFlow,
-      "clear diction, stable pitch, steady beat, connected vocal"
+      "strong memorable original mukhda hook; distinct melodic contour for each antara; connect every lyric line musically; sing lyrics melodically, never recite; sustained vowels, clear diction, stable pitch, steady beat, expressive rises and falls; short instrumental interludes"
     ].filter(Boolean).join("; ").slice(0, 512);
     const selectedDuration = Number(document.getElementById("audioDuration").value);
     const selectedAudioFormat = document.getElementById("audioFormat").value;
