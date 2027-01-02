@@ -435,6 +435,18 @@ body[data-page="signup"] #dj-video-studio {display:none!important}
       <form id="songForm">
         <label for="idea">गीत किस विषय पर चाहिए?</label>
         <textarea id="idea" maxlength="500" placeholder="उदाहरण: हनुमान जी की कृपा, परिवार की खुशियाँ, सफलता और मेहनत..." required></textarea>
+        <div style="margin-top:14px;">
+          <label for="referenceSong">🎵 Reference Song चुनें</label>
+          <select id="referenceSong">
+            <option value="none">कोई Reference नहीं — अपनी नई धुन</option>
+            <option value="romantic_film">एक सनम तेरी आँखों का काजल — रोमांटिक फिल्मी अंदाज़</option>
+            <option value="filmi_bhajan">तेरी चुनरिया दिल ले गई — फिल्मी तर्ज वाला भजन</option>
+            <option value="rajasthani_pop">हमरो गुलाबी दुपट्टा — राजस्थानी लोक-पॉप अंदाज़</option>
+            <option value="rasiya">छोरा धीरे-धीरे आना — रासिया लोकगीत अंदाज़</option>
+            <option value="haryanvi_ragini">मत करे बात पंजाबी में — हरियाणवी रागिनी अंदाज़</option>
+          </select>
+          <p class="notice">Reference से केवल संगीत का सामान्य अंदाज़, मूड, ताल और वाद्ययंत्रों की दिशा ली जाएगी। मूल रिकॉर्डिंग या पहचान योग्य फिल्मी धुन की नकल नहीं होगी।</p>
+        </div>
 <div style="margin-top:12px;">
   <p style="color:#ffcb70;">🎵 अपना गीत चुनें:</p>
   <button type="button" class="btn btn-secondary" style="margin:4px;" onclick="document.getElementById('idea').value='हनुमान जी की कृपा और भक्ति'; document.getElementById('idea').dispatchEvent(new Event('input', {bubbles:true}));">🙏 हनुमान भजन</button>
@@ -1474,8 +1486,17 @@ document.getElementById("generateAudioBtn").addEventListener("click", async () =
     const compactVoice = {
       male:"male lead", female:"female lead", duet:"duet vocals", chorus:"group chorus"
     }[voice];
+    const referenceSong = document.getElementById("referenceSong").value;
+    const referenceDirection = {
+      none:"",
+      romantic_film:"original romantic Hindi film-song arrangement, expressive sweeping melody, warm strings and gentle rhythm; do not reproduce any existing song melody",
+      filmi_bhajan:"original devotional filmi-style arrangement, uplifting melodic phrasing, Indian percussion and orchestral strings; do not reproduce any existing song melody",
+      rajasthani_pop:"original Rajasthani folk-pop feel, bright folk rhythm, catchy call-and-response and traditional acoustic colors; do not reproduce any existing song melody",
+      rasiya:"original North Indian Rasiya folk feel, lively dholak groove, playful vocal phrasing and folk instrumental responses; do not reproduce any existing song melody",
+      haryanvi_ragini:"original Haryanvi Ragini feel, expressive folk vocal phrasing, dholak and harmonium-led arrangement; do not reproduce any existing song melody"
+    }[referenceSong] || "";
     const prompt = [
-      compactStyle, compactMood, compactVoice, "lang: " + vocalLanguage,
+      referenceDirection, compactStyle, compactMood, compactVoice, "lang: " + vocalLanguage,
       isRagini ? compactRaginiVocal + ", " + compactRaginiArrangement : "",
       songOpening, sargamDirection, talaDetails.description, melodyFlow,
       "clear diction, stable pitch, steady beat, connected vocal"
