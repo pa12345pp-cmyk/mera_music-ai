@@ -633,10 +633,10 @@ body[data-page="signup"] #dj-video-studio {display:none!important}
         <p class="notice">WAV मूल ऑडियो को बिना MP3 compression के सेव करता है; इससे मॉडल की गायकी अपने-आप बेहतर नहीं होती, लेकिन आगे mixing/mastering के लिए साफ़ source मिलता है।</p>
 
         <div class="actions">
-          <button class="btn btn-main" type="submit">✨ गीत के बोल तैयार करें</button>
+          <button class="btn btn-main" type="submit">✨ गीत का विषय सेट करें</button>
           <button class="btn btn-secondary" type="button" id="clearBtn">साफ़ करें</button>
         </div>
-        <p class="notice">यह स्टूडियो गीत के बोल तैयार करता है और ACE-Step कनेक्शन के माध्यम से AI गाना भी बना सकता है। गाना बनाने के लिए Colab Runtime और वर्तमान Cloudflare API लिंक चालू रखें।</p>
+        <p class="notice">यहाँ विषय लिखें या अपने बोल पेस्ट करें। पहले से तय नमूना बोल नहीं दिखाए जाएँगे; ACE-Step आपके विषय से नया गाना बनाएगा। गाना बनाने के लिए Colab Runtime और वर्तमान Cloudflare API लिंक चालू रखें।</p>
       </form>
 
       <div class="result" aria-live="polite">
@@ -1250,20 +1250,19 @@ form.addEventListener("submit", function(event) {
   const topic = idea.value.trim();
 
   if (!topic) {
-    statusBox.textContent = "पहले अपने गीत का विषय लिखिए।";
+    statusBox.textContent = "पहले गीत का विषय या अपने लिखे हुए बोल डालिए।";
     idea.focus();
     return;
   }
 
-  currentLyrics = makeDraft(
-    topic,
-    document.getElementById("genre").value,
-    document.getElementById("mood").value,
-    document.getElementById("language").value
-  );
-  output.textContent = currentLyrics;
-  document.getElementById("editableLyrics").value = currentLyrics;
-  statusBox.textContent = "आपके गीत का शुरुआती मसौदा तैयार है।";
+  // Do not display built-in sample lyrics. Keep the topic as the user's
+  // creative direction; only user-entered lyrics appear in the lyrics box.
+  currentLyrics = "";
+  document.getElementById("editableLyrics").value = "";
+  output.textContent = "आपका गीत विषय सेट है:\\n" + topic +
+    "\\n\\nअब “असली गाना बनाएँ” दबाएँ। AI इस विषय और चुनी हुई शैली से गाना तैयार करेगा।" +
+    "\\nअपने बोल हों तो नीचे गीत के बोल वाले बॉक्स में पेस्ट करें।";
+  statusBox.textContent = "कोई पहले से लिखा हुआ नमूना नहीं जोड़ा गया है।";
 });
 
 document.getElementById("copyBtn").addEventListener("click", async function() {
