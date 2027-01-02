@@ -1393,12 +1393,10 @@ document.getElementById("generateAudioBtn").addEventListener("click", async () =
     const topic = idea.value.trim();
     if (!topic) throw new Error("पहले गीत का विषय लिखिए।");
     const lyricsBox = document.getElementById("editableLyrics");
-    let lyricsToSend = lyricsBox.value.trim();
-    if (!lyricsToSend) {
-      lyricsToSend = makeDraft(topic, document.getElementById("genre").value, document.getElementById("mood").value, document.getElementById("language").value);
-      lyricsBox.value = lyricsToSend;
-      output.textContent = lyricsToSend;
-    }
+    // Do not silently insert the old hard-coded sample lyrics.
+    // The user's edited lyrics are sent exactly as entered; when blank, the
+    // topic/style prompt is passed to ACE-Step for a prompt-led original song.
+    const lyricsToSend = lyricsBox.value.trim();
     currentLyrics = lyricsToSend;
     const language = document.getElementById("language").value;
     const genre = document.getElementById("genre").value;
@@ -1498,10 +1496,12 @@ document.getElementById("generateAudioBtn").addEventListener("click", async () =
       male:"male lead", female:"female lead", duet:"duet vocals", chorus:"group chorus"
     }[voice];
     const prompt = [
-      compactStyle, compactMood, compactVoice, "lang: " + vocalLanguage,
+      "Original vocal song about: " + topic,
+      "Create and sing original lyrics in " + languageText + " (" + vocalLanguage + ")",
+      styleText, moodText, voiceText, compactStyle, compactMood, compactVoice,
       isRagini ? compactRaginiVocal + ", " + compactRaginiArrangement : "",
       songOpening, sargamDirection, talaDetails.description, melodyFlow,
-      "clear diction, stable pitch, steady beat, connected vocal"
+      "Follow the supplied lyrics exactly when lyrics are provided; otherwise create lyrics from the topic. Clear diction, stable pitch, complete song arrangement."
     ].filter(Boolean).join("; ").slice(0, 512);
     const selectedDuration = Number(document.getElementById("audioDuration").value);
     const selectedAudioFormat = document.getElementById("audioFormat").value;
